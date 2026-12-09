@@ -8,6 +8,7 @@ public class MonsterFollow : MonoBehaviour
     public float catchDistance = 1.5f;
     public float updateRate = 0.1f;
 
+    private Animator animator; // For animations
     private NavMeshAgent agent;
     private Transform player;
     private float updateTimer;
@@ -15,8 +16,16 @@ public class MonsterFollow : MonoBehaviour
 
     void Start()
     {
+        animator = GetComponentInChildren<Animator>(); // Bc animator is on FBX
         agent = GetComponent<NavMeshAgent>();
 
+        if (animator == null)
+        {
+            Debug.LogError("No Animator found on the Monster.");
+            enabled = false;
+            return;
+        }
+    
         if (agent == null)
         {
             Debug.LogError("Monster needs a NavMeshAgent component.");
@@ -51,9 +60,9 @@ public class MonsterFollow : MonoBehaviour
             updateTimer = updateRate;
         }
 
-        float distance = Vector3.Distance(transform.position, player.position);
+        animator.SetFloat("Speed", agent.velocity.magnitude);
 
-        if (distance <= catchDistance)
+        if (Vector3.Distance(transform.position, player.position) <= catchDistance)
         {
             caughtPlayer = true;
             SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
