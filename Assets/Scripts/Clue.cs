@@ -1,9 +1,23 @@
 using UnityEngine;
 
 // Put on any object the player can pick up as a clue. It needs a collider.
-public class Clue : MonoBehaviour
+public class Clue : Interactable
 {
     [TextArea] public string message = "D0n't stay past midnight";
     public int codePosition = 0;   // which spot in the door code (0 = first digit)
     public int digit = 0;          // the number hidden in the message
+
+    public override string Prompt => "Press E to pick up";
+
+    public override void Interact(PlayerInteract player)
+    {
+        if (codePosition >= 0 && codePosition < PlayerInteract.code.Length)
+            PlayerInteract.code[codePosition] = digit;
+        else
+            Debug.LogWarning(name + " has a codePosition outside 0 to " + (PlayerInteract.code.Length - 1));
+
+        PlayerInteract.cluesFound++;
+        player.ShowMessage(message);
+        Destroy(gameObject);
+    }
 }

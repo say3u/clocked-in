@@ -1,17 +1,18 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
 
-// Put on the Main Camera. Look at a clue and press E to pick it up.
+// Put on the Main Camera. Look at a clue, keypad, key or elevator and press E.
 public class PlayerInteract : MonoBehaviour
 {
     public float reach = 2.5f;       // how close you have to be
-    public float messageTime = 4f;   // how long the clue text stays up
+    public float messageTime = 4f;   // how long messages stay up
 
     // the door code, -1 means that digit hasn't been found yet
     public static int[] code = { -1, -1, -1, -1 };
     public static int cluesFound;
+    public static bool hasKey;
 
-    Clue lookingAt;
+    Interactable target;
     string message;
     float messageTimer;
 
@@ -20,41 +21,39 @@ public class PlayerInteract : MonoBehaviour
         // reset when the scene restarts
         for (int i = 0; i < code.Length; i++) code[i] = -1;
         cluesFound = 0;
+        hasKey = false;
     }
 
     void Update()
     {
-        lookingAt = null;
-        if (PauseMenu.IsPaused || GameOverScreen.IsShown) return;
+        if (messageTimer > 0) messageTimer -= Time.deltaTime;
+
+        target = null;
+        if (PauseMenu.IsPaused || GameOverScreen.IsShown || ElevatorExit.Escaped) return;
+        if (CodeLock.IsOpen || CodeLock.ClosedFrame == Time.frameCount) return;
 
         if (Physics.Raycast(transform.position, transform.forward, out RaycastHit hit, reach, ~0, QueryTriggerInteraction.Ignore))
-            lookingAt = hit.collider.GetComponentInParent<Clue>();
+        {
+            var found = hit.collider.GetComponentInParent<Interactable>();
+            if (found != null && found.enabled) target = found;
+        }
 
-        if (lookingAt != null && Keyboard.current.eKey.wasPressedThisFrame)
-            PickUp(lookingAt);
-
-        if (messageTimer > 0) messageTimer -= Time.deltaTime;
+        if (target != null && Keyboard.current.eKey.wasPressedThisFrame)
+            target.Interact(this);
     }
 
-    void PickUp(Clue clue)
+    public void ShowMessage(string text)
     {
-        if (clue.codePosition >= 0 && clue.codePosition < code.Length)
-            code[clue.codePosition] = clue.digit;
-        else
-            Debug.LogWarning(clue.name + " has a codePosition outside 0 to " + (code.Length - 1));
-
-        cluesFound++;
-        message = clue.message;
+        message = text;
         messageTimer = messageTime;
-        Destroy(clue.gameObject);
     }
 
     // temporary text, Isabelle can replace with real UI
     void OnGUI()
     {
-        if (PauseMenu.IsPaused) return;
-        if (lookingAt != null)
-            GUI.Label(new Rect(Screen.width / 2 - 60, Screen.height / 2 + 20, 200, 30), "Press E to pick up");
+        if (PauseMenu.IsPaused || ElevatorExit.Escaped) return;
+        if (target != null)
+            GUI.Label(new Rect(Screen.width / 2 - 80, Screen.height / 2 + 20, 240, 30), target.Prompt);
         if (messageTimer > 0)
             GUI.Label(new Rect(Screen.width / 2 - 200, Screen.height - 120, 400, 60), message);
     }
