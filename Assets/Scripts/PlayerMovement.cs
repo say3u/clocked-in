@@ -19,6 +19,8 @@ public class PlayerMovement : MonoBehaviour
 
     // HeadBob uses this to lower the camera
     public float CameraDrop { get; private set; }
+    public float Stamina01 => stamina / maxStamina;
+    public bool Tired => tired;
 
     CharacterController controller;
     float lookUp;
@@ -105,11 +107,5 @@ public class PlayerMovement : MonoBehaviour
         Vector3 origin = transform.TransformPoint(controller.center);
         float distance = standHeight - controller.height / 2f - radius;
         return !Physics.SphereCast(origin, radius, Vector3.up, out _, distance, ~0, QueryTriggerInteraction.Ignore);
-    }
-
-    // temporary stamina display, Isabelle can replace with real UI
-    void OnGUI()
-    {
-        GUI.Label(new Rect(20, 80, 300, 30), "Stamina: " + stamina.ToString("0.0") + (tired ? "  (tired)" : ""));
     }
 }
