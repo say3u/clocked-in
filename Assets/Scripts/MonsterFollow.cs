@@ -95,26 +95,35 @@ public class MonsterFollow : MonoBehaviour
             agent.SetDestination(player.position);
             updateTimer = updateRate;
         }
+    }
 
-        float distanceToPlayer =
-            Vector3.Distance(transform.position, player.position);
-
-        if (distanceToPlayer <= catchDistance)
+    void OnTriggerEnter(Collider other)
+    {
+        if (other.CompareTag("Player") ||
+            other.transform.root.CompareTag("Player"))
         {
-            caughtPlayer = true;
-            agent.isStopped = true;
-            animator.SetFloat("Speed", 0f);
+            CatchPlayer();
+        }
+    }
 
-            if (FindAnyObjectByType<GameOverScreen>() != null)
-            {
-                GameOverScreen.Show();
-            }
-            else
-            {
-                SceneManager.LoadScene(
-                    SceneManager.GetActiveScene().buildIndex
-                );
-            }
+    void CatchPlayer()
+    {
+        if (caughtPlayer)
+            return;
+
+        caughtPlayer = true;
+        agent.isStopped = true;
+        animator.SetFloat("Speed", 0f);
+
+        if (FindAnyObjectByType<GameOverScreen>() != null)
+        {
+            GameOverScreen.Show();
+        }
+        else
+        {
+            SceneManager.LoadScene(
+                SceneManager.GetActiveScene().buildIndex
+            );
         }
     }
 
