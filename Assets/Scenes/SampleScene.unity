@@ -11984,6 +11984,7 @@ Transform:
   - {fileID: 1722388808}
   - {fileID: 1590183428}
   - {fileID: 5277092857887723730}
+  - {fileID: 1688803276}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!64 &774649605
@@ -21560,6 +21561,86 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1680686997}
   m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!1001 &1688803275
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 769302462}
+    m_Modifications:
+    - target: {fileID: 1242098883134620936, guid: f3ce3fdd921403d45979f488cce3a622, type: 3}
+      propertyPath: m_fontSize
+      value: 0.1
+      objectReference: {fileID: 0}
+    - target: {fileID: 3352071682807520346, guid: f3ce3fdd921403d45979f488cce3a622, type: 3}
+      propertyPath: m_fontColor32.rgba
+      value: 4279045901
+      objectReference: {fileID: 0}
+    - target: {fileID: 3352071682807520346, guid: f3ce3fdd921403d45979f488cce3a622, type: 3}
+      propertyPath: m_TextStyleHashCode
+      value: -1183493901
+      objectReference: {fileID: 0}
+    - target: {fileID: 5708059349754994480, guid: f3ce3fdd921403d45979f488cce3a622, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -10
+      objectReference: {fileID: 0}
+    - target: {fileID: 5708059349754994480, guid: f3ce3fdd921403d45979f488cce3a622, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 1.35
+      objectReference: {fileID: 0}
+    - target: {fileID: 5708059349754994480, guid: f3ce3fdd921403d45979f488cce3a622, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: -2.8158035
+      objectReference: {fileID: 0}
+    - target: {fileID: 5708059349754994480, guid: f3ce3fdd921403d45979f488cce3a622, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: -0.000000030908623
+      objectReference: {fileID: 0}
+    - target: {fileID: 5708059349754994480, guid: f3ce3fdd921403d45979f488cce3a622, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0.000000030908623
+      objectReference: {fileID: 0}
+    - target: {fileID: 5708059349754994480, guid: f3ce3fdd921403d45979f488cce3a622, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0.7071068
+      objectReference: {fileID: 0}
+    - target: {fileID: 5708059349754994480, guid: f3ce3fdd921403d45979f488cce3a622, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0.7071068
+      objectReference: {fileID: 0}
+    - target: {fileID: 5708059349754994480, guid: f3ce3fdd921403d45979f488cce3a622, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5708059349754994480, guid: f3ce3fdd921403d45979f488cce3a622, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5708059349754994480, guid: f3ce3fdd921403d45979f488cce3a622, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8871629536915365389, guid: f3ce3fdd921403d45979f488cce3a622, type: 3}
+      propertyPath: m_Name
+      value: Clue - Server Night Program Email
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 302057739012587841, guid: f3ce3fdd921403d45979f488cce3a622, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 0}
+    - targetCorrespondingSourceObject: {fileID: 4123869045623252674, guid: f3ce3fdd921403d45979f488cce3a622, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 0}
+  m_SourcePrefab: {fileID: 100100000, guid: f3ce3fdd921403d45979f488cce3a622, type: 3}
+--- !u!4 &1688803276 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 5708059349754994480, guid: f3ce3fdd921403d45979f488cce3a622, type: 3}
+  m_PrefabInstance: {fileID: 1688803275}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1704009808 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 5927684312720067066, guid: 2f5f69b42ad9b714a9dd9c3f0e7bda6f, type: 3}

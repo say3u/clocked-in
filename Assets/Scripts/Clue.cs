@@ -5,7 +5,7 @@ public class Clue : Interactable
 {
     public string title = "Incident Report";
     [TextArea] public string message = "D0n't stay past midnight";
-    public int codePosition = 0;   // which spot in the door code (0 = first digit)
+    public int codePosition = 0;   // 0 = first digit; -1 = story clue without a code digit
     public int digit = 0;          // the number hidden in the message
 
     public override string Prompt => "Press E to pick up";
@@ -16,7 +16,7 @@ public class Clue : Interactable
 
         if (codePosition >= 0 && codePosition < PlayerInteract.code.Length)
             PlayerInteract.code[codePosition] = digit;
-        else
+        else if (codePosition != -1)
             Debug.LogWarning(name + " has a codePosition outside 0 to " + (PlayerInteract.code.Length - 1));
 
         PlayerInteract.cluesFound++;
