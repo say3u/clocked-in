@@ -6891,6 +6891,7 @@ GameObject:
   - component: {fileID: 1254459020}
   - component: {fileID: 1254459024}
   - component: {fileID: 1254459023}
+  - component: {fileID: 1254459025}
   m_Layer: 0
   m_Name: Player
   m_TagString: Player
@@ -7017,6 +7018,30 @@ CharacterController:
   m_SkinWidth: 0.08
   m_MinMoveDistance: 0.001
   m_Center: {x: 0, y: 0, z: 0}
+--- !u!114 &1254459025
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1254459018}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a5bbdc88bbe39334ab7bcb3a6632b826, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerSounds
+  output: {fileID: -1481211243460990815, guid: 8a18506d8f955449faccaea9e5f902df, type: 2}
+  walkSteps: {fileID: 8300000, guid: bde9bb2ef6b804848a28c043a0a324c3, type: 3}
+  runSteps: {fileID: 8300000, guid: cd678bfd8ed4cd84aa7659e433eb3dde, type: 3}
+  walkVolume: 0.6
+  runVolume: 0.8
+  crouchVolume: 0.25
+  breathing: {fileID: 8300000, guid: 27f64c26578a82f4f9495cdaa88d3b06, type: 3}
+  breathingVolume: 0.7
+  heartbeat: {fileID: 8300000, guid: 39109a8503d052648b9fd1c84eca44f5, type: 3}
+  heartbeatVolume: 0.9
+  heartbeatDistance: 10
+  maxHeartRate: 2
 --- !u!64 &1261122062
 MeshCollider:
   m_ObjectHideFlags: 0

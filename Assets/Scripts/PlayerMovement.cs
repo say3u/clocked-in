@@ -21,6 +21,8 @@ public class PlayerMovement : MonoBehaviour
     public float CameraDrop { get; private set; }
     public float Stamina01 => stamina / maxStamina;
     public bool Tired => tired;
+    public bool Sprinting { get; private set; }   // PlayerSounds uses these
+    public bool Crouching => crouching;
 
     CharacterController controller;
     float lookUp;
@@ -60,6 +62,7 @@ public class PlayerMovement : MonoBehaviour
         // sprint
         bool wantsToSprint = Keyboard.current.leftShiftKey.isPressed && move != Vector3.zero && !crouching;
         bool sprinting = wantsToSprint && !tired;
+        Sprinting = sprinting;
 
         if (sprinting)
         {
