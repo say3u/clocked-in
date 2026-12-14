@@ -11,7 +11,7 @@ public class Flashlight : MonoBehaviour
     public bool beamPattern = true;                                // bright center, darker ring, soft edge
 
     [Header("Bounce light (dim glow around you so outside the beam isn't pitch black)")]
-    public float bounceIntensity = 0.4f;   // 0 turns it off
+    public float bounceIntensity = 0.25f;   // 0 turns it off
     public float bounceRange = 6f;
 
     Light flashlight;
@@ -72,8 +72,8 @@ public class Flashlight : MonoBehaviour
                 float dy = (y + 0.5f) / size * 2f - 1f;
                 float r = Mathf.Sqrt(dx * dx + dy * dy);   // 0 = center, 1 = edge
 
-                float hotspot = 0.5f * (1f - Mathf.SmoothStep(0f, 0.4f, r));
-                float halo = 0.5f * (1f - Mathf.SmoothStep(0.3f, 1f, r)) + 0.12f * (1f - r);   // wide dim spill
+                float hotspot = 0.72f * (1f - Mathf.SmoothStep(0f, 0.4f, r));
+                float halo = 0.22f * (1f - Mathf.SmoothStep(0.3f, 1f, r)) + 0.05f * (1f - r);   // wide dim spill (low = darker edges, scarier)
                 float ring = 0.12f * Mathf.Exp(-Mathf.Pow((r - 0.36f) / 0.04f, 2f));
                 float dirt = 0.9f + 0.1f * Mathf.PerlinNoise(x * 0.05f, y * 0.05f);
 
