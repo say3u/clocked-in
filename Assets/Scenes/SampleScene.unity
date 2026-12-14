@@ -11983,6 +11983,7 @@ Transform:
   - {fileID: 1497244496}
   - {fileID: 1722388808}
   - {fileID: 1590183428}
+  - {fileID: 5277092857887723730}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!64 &774649605
@@ -27248,6 +27249,97 @@ PrefabInstance:
 Transform:
   m_CorrespondingSourceObject: {fileID: 2501134751104839011, guid: 2ed1de8aeb18986448d107e3d14946a9, type: 3}
   m_PrefabInstance: {fileID: 4865962416014396829}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1001 &5277092857887723729
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 769302462}
+    m_Modifications:
+    - target: {fileID: 4588974977808671002, guid: ea62f2587962b7947b22aa058a786d04, type: 3}
+      propertyPath: m_TextStyleHashCode
+      value: -1183493901
+      objectReference: {fileID: 0}
+    - target: {fileID: 7607912685319723565, guid: ea62f2587962b7947b22aa058a786d04, type: 3}
+      propertyPath: m_Name
+      value: Clue - Bathroom Employee ID
+      objectReference: {fileID: 0}
+    - target: {fileID: 8371428335364526323, guid: ea62f2587962b7947b22aa058a786d04, type: 3}
+      propertyPath: m_fontColor32.rgba
+      value: 4279176973
+      objectReference: {fileID: 0}
+    - target: {fileID: 8371428335364526323, guid: ea62f2587962b7947b22aa058a786d04, type: 3}
+      propertyPath: m_TextStyleHashCode
+      value: -1183493901
+      objectReference: {fileID: 0}
+    - target: {fileID: 8392842227823438671, guid: ea62f2587962b7947b22aa058a786d04, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -13.221323
+      objectReference: {fileID: 0}
+    - target: {fileID: 8392842227823438671, guid: ea62f2587962b7947b22aa058a786d04, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 1.7530731
+      objectReference: {fileID: 0}
+    - target: {fileID: 8392842227823438671, guid: ea62f2587962b7947b22aa058a786d04, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: -6.88
+      objectReference: {fileID: 0}
+    - target: {fileID: 8392842227823438671, guid: ea62f2587962b7947b22aa058a786d04, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 0.767578
+      objectReference: {fileID: 0}
+    - target: {fileID: 8392842227823438671, guid: ea62f2587962b7947b22aa058a786d04, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0.098447405
+      objectReference: {fileID: 0}
+    - target: {fileID: 8392842227823438671, guid: ea62f2587962b7947b22aa058a786d04, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0.62157243
+      objectReference: {fileID: 0}
+    - target: {fileID: 8392842227823438671, guid: ea62f2587962b7947b22aa058a786d04, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0.12157241
+      objectReference: {fileID: 0}
+    - target: {fileID: 8392842227823438671, guid: ea62f2587962b7947b22aa058a786d04, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8392842227823438671, guid: ea62f2587962b7947b22aa058a786d04, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8392842227823438671, guid: ea62f2587962b7947b22aa058a786d04, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8707374649411698369, guid: ea62f2587962b7947b22aa058a786d04, type: 3}
+      propertyPath: m_fontColor32.rgba
+      value: 4279176973
+      objectReference: {fileID: 0}
+    - target: {fileID: 8707374649411698369, guid: ea62f2587962b7947b22aa058a786d04, type: 3}
+      propertyPath: m_TextStyleHashCode
+      value: -1183493901
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 5791126460109251243, guid: ea62f2587962b7947b22aa058a786d04, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 0}
+    - targetCorrespondingSourceObject: {fileID: 945927626990222495, guid: ea62f2587962b7947b22aa058a786d04, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 0}
+    - targetCorrespondingSourceObject: {fileID: 4442154136952052513, guid: ea62f2587962b7947b22aa058a786d04, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 0}
+  m_SourcePrefab: {fileID: 100100000, guid: ea62f2587962b7947b22aa058a786d04, type: 3}
+--- !u!4 &5277092857887723730 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 8392842227823438671, guid: ea62f2587962b7947b22aa058a786d04, type: 3}
+  m_PrefabInstance: {fileID: 5277092857887723729}
   m_PrefabAsset: {fileID: 0}
 --- !u!1001 &6540428225878729675
 PrefabInstance:
