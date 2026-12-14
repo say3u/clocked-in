@@ -8,12 +8,22 @@ public class PowerOutage : MonoBehaviour
     [SerializeField] private float outageDelay = 25f;
     [SerializeField] private float flickerDuration = 5f;
 
+    [Header("Emergency Lights")]
+    [SerializeField] private GameObject emergencyLights;
+    [SerializeField] private float emergencyDelay = 2f;
+    [SerializeField] private float minIntensity = 0.2f;
+    [SerializeField] private float maxIntensity = 1f;
+    [SerializeField] private float pulseSpeed = 2f;
+
     private float originalIntensity;
     private float originalReflection;
     private Color originalAmbient;
 
     IEnumerator Start()
     {
+        // Keep emergency lights off initially
+        emergencyLights.SetActive(false);
+
         // Save the original lighting settings
         originalIntensity = directionalLight.intensity;
         originalReflection = RenderSettings.reflectionIntensity;
@@ -48,6 +58,38 @@ public class PowerOutage : MonoBehaviour
         SetLighting(0f);
 
         Debug.Log("Power outage started");
+
+        // Wait before activating emergency lights
+        yield return new WaitForSeconds(emergencyDelay);
+
+        emergencyLights.SetActive(true);
+
+        Debug.Log("Emergency lights activated");
+
+        // Find all emergency lights
+        Light[] lights =
+            emergencyLights.GetComponentsInChildren<Light>();
+
+        // Slowly pulse the emergency lights
+        float pulseTime = 0f;
+
+        while (true)
+        {
+            float pulse =
+                (1f - Mathf.Cos(pulseTime * pulseSpeed)) / 2f;
+
+            float intensity =
+                Mathf.Lerp(minIntensity, maxIntensity, pulse);
+
+            foreach (Light light in lights)
+            {
+                light.intensity = intensity;
+            }
+
+            pulseTime += Time.deltaTime;
+
+            yield return null;
+        }
     }
 
     private void SetLighting(float brightness)
