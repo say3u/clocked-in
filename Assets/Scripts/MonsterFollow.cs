@@ -4,26 +4,30 @@ using UnityEngine.SceneManagement;
 
 public class MonsterFollow : MonoBehaviour
 {
-    // Monster stats
+    [Header("Monster Stats")]
     public float speed = 2f;
     public float catchDistance = 1.5f;
     public float updateRate = 0.1f;
 
-    // Monster field of vision
     [Header("Vision")]
     public float viewDistance = 15f;
+
     [Range(0f, 360f)]
     public float viewAngle = 90f;
+
     public float eyeHeight = 1.6f;
     public LayerMask obstructionMask;
 
-    private Animator animator; // For animations
+    [Header("Wandering")]
+    public float wanderRadius = 10f;
+
+    private Animator animator;
     private NavMeshAgent agent;
     private Transform player;
 
     private float updateTimer;
+    private bool hasWanderTarget;
     private bool caughtPlayer;
-    private bool hasSeenPlayer;
 
     void Start()
     {
@@ -32,9 +36,23 @@ public class MonsterFollow : MonoBehaviour
 
         GameObject playerObject = GameObject.FindWithTag("Player");
 
-        if (animator == null || agent == null || playerObject == null)
+        if (animator == null)
         {
-            Debug.LogError("Monster is missing required components or Player tag.");
+            Debug.LogError("No Animator found on the monster.");
+            enabled = false;
+            return;
+        }
+
+        if (agent == null)
+        {
+            Debug.LogError("Monster needs a NavMeshAgent.");
+            enabled = false;
+            return;
+        }
+
+        if (playerObject == null)
+        {
+            Debug.LogError("No object with the Player tag was found.");
             enabled = false;
             return;
         }
@@ -53,19 +71,22 @@ public class MonsterFollow : MonoBehaviour
         if (caughtPlayer || !agent.isOnNavMesh)
             return;
 
-        // The monster only begins chasing after seeing the player.
-        if (!hasSeenPlayer)
+        if (CanSeePlayer())
         {
-            if (CanSeePlayer())
-            {
-                hasSeenPlayer = true;
-            }
-            else
-            {
-                animator.SetFloat("Speed", 0f);
-                return;
-            }
+            ChasePlayer();
         }
+        else
+        {
+            Wander();
+        }
+
+        animator.SetFloat("Speed", agent.velocity.magnitude);
+    }
+
+    void ChasePlayer()
+    {
+        agent.isStopped = false;
+        hasWanderTarget = false;
 
         updateTimer -= Time.deltaTime;
 
@@ -75,56 +96,99 @@ public class MonsterFollow : MonoBehaviour
             updateTimer = updateRate;
         }
 
-        animator.SetFloat("Speed", agent.velocity.magnitude);
+        float distanceToPlayer =
+            Vector3.Distance(transform.position, player.position);
 
-        if (Vector3.Distance(transform.position, player.position) <= catchDistance)
+        if (distanceToPlayer <= catchDistance)
         {
             caughtPlayer = true;
             agent.isStopped = true;
             animator.SetFloat("Speed", 0f);
 
-            // show the game over screen, or just restart if this scene doesn't have one
             if (FindAnyObjectByType<GameOverScreen>() != null)
+            {
                 GameOverScreen.Show();
+            }
             else
-                SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
+            {
+                SceneManager.LoadScene(
+                    SceneManager.GetActiveScene().buildIndex
+                );
+            }
         }
     }
-    
+
+    void Wander()
+    {
+        agent.isStopped = false;
+
+        bool reachedTarget =
+            hasWanderTarget &&
+            !agent.pathPending &&
+            agent.remainingDistance <= 0.5f;
+
+        if (!hasWanderTarget || reachedTarget)
+        {
+            Vector3 randomDirection =
+                Random.insideUnitSphere * wanderRadius;
+
+            randomDirection.y = 0f;
+            randomDirection += transform.position;
+
+            if (NavMesh.SamplePosition(
+                randomDirection,
+                out NavMeshHit hit,
+                wanderRadius,
+                NavMesh.AllAreas))
+            {
+                agent.SetDestination(hit.position);
+                hasWanderTarget = true;
+            }
+        }
+    }
+
     bool CanSeePlayer()
     {
-        Vector3 eyePosition = transform.position + Vector3.up * eyeHeight;
-        Vector3 targetPosition = player.position + Vector3.up * 1f;
+        Vector3 eyePosition =
+            transform.position + Vector3.up * eyeHeight;
 
-        Vector3 directionToPlayer = targetPosition - eyePosition;
+        Vector3 targetPosition =
+            player.position + Vector3.up * 1f;
+
+        Vector3 directionToPlayer =
+            targetPosition - eyePosition;
+
         float distanceToPlayer = directionToPlayer.magnitude;
 
         if (distanceToPlayer > viewDistance)
             return false;
 
-        float angle = Vector3.Angle(transform.forward, directionToPlayer);
+        float angle =
+            Vector3.Angle(transform.forward, directionToPlayer);
 
         if (angle > viewAngle * 0.5f)
             return false;
 
-        // If something blocks the ray, the monster cannot see the player.
-        if (Physics.Raycast(
+        bool blocked = Physics.Raycast(
             eyePosition,
             directionToPlayer.normalized,
             distanceToPlayer,
-            obstructionMask))
-        {
-            return false;
-        }
+            obstructionMask
+        );
 
-        return true;
+        return !blocked;
     }
 
     void OnDrawGizmosSelected()
     {
         Gizmos.color = Color.yellow;
 
-        Vector3 eyePosition = transform.position + Vector3.up * eyeHeight;
-        Gizmos.DrawRay(eyePosition, transform.forward * viewDistance);
+        Vector3 eyePosition =
+            transform.position + Vector3.up * eyeHeight;
+
+        Gizmos.DrawRay(
+            eyePosition,
+            transform.forward * viewDistance
+        );
     }
 }
