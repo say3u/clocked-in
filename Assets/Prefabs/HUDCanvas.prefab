@@ -553,7 +553,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: edc487a4b3fc5452fbb05681163fc4aa, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GameClock
-  label: {fileID: 7752864776478875627}
+  label: {fileID: 2351862042630805044}
   startHour24: 23
   startMinute: 30
   secondsUntilMidnight: 30
