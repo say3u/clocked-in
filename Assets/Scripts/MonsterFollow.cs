@@ -68,7 +68,14 @@ public class MonsterFollow : MonoBehaviour
         if (Vector3.Distance(transform.position, player.position) <= catchDistance)
         {
             caughtPlayer = true;
-            SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
+            agent.isStopped = true;
+            animator.SetFloat("Speed", 0f);
+
+            // show the game over screen, or just restart if this scene doesn't have one
+            if (FindAnyObjectByType<GameOverScreen>() != null)
+                GameOverScreen.Show();
+            else
+                SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
         }
     }
 }
