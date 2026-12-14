@@ -14,7 +14,7 @@ public class PlayerMovement : MonoBehaviour
 
     [Header("Crouch")]
     public float crouchSpeed = 1.5f;
-    public float crouchHeight = 1.1f;
+    public float crouchHeight = 1.2f;
     public float crouchTransitionSpeed = 8f;
 
     // HeadBob uses this to lower the camera
