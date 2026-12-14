@@ -49,6 +49,9 @@ public class MonsterFollow : MonoBehaviour
 
     void Update()
     {
+        // Update still runs at timeScale zero; don't catch the player while reading.
+        if (ClueReader.IsReading || Time.timeScale <= 0f) return;
+
         if (caughtPlayer || !agent.isOnNavMesh)
             return;
 

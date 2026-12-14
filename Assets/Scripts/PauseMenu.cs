@@ -33,6 +33,9 @@ public class PauseMenu : MonoBehaviour
         // No pausing on the game-over screen
         if (GameOverScreen.IsShown) return;
 
+        // Escape belongs to the note until it has closed, regardless of Update order.
+        if (ClueReader.IsReading || ClueReader.ClosedFrame == Time.frameCount) return;
+
         // If Instructions/Settings is open (or was just closed this frame), Escape belongs to that panel
         if (MenuPanel.OpenCount > 0 || MenuPanel.LastClosedFrame == Time.frameCount) return;
 
