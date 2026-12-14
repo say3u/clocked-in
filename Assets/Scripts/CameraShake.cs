@@ -10,6 +10,7 @@ public class CameraShake : MonoBehaviour
     MonsterFollow monster;
     float findTimer;
     float noiseTime;
+    float closeness;   // smoothed so stepping around a corner doesn't snap the shake on
     Quaternion lastClean = Quaternion.identity;
     Quaternion lastApplied = Quaternion.identity;
 
@@ -27,13 +28,11 @@ public class CameraShake : MonoBehaviour
             }
         }
 
-        float amount = 0f;
+        float target = 0f;
         if (monster != null && monster.isActiveAndEnabled && Time.timeScale > 0f)
-        {
-            float distance = Vector3.Distance(transform.position, monster.transform.position);
-            float closeness = 1f - Mathf.Clamp01(distance / shakeDistance);
-            amount = closeness * closeness * maxShake;   // gentle far away, strong up close
-        }
+            target = MonsterCloseness.Get(transform.position, monster, shakeDistance);
+        closeness = Mathf.MoveTowards(closeness, target, Time.deltaTime * 2f);
+        float amount = closeness * closeness * maxShake;   // gentle far away, strong up close
 
         noiseTime += Time.deltaTime * shakeSpeed;
         Quaternion offset = Quaternion.Euler(

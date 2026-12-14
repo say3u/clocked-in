@@ -114,8 +114,8 @@ public class PlayerSounds : MonoBehaviour
         float closeness = 0f;
         if (monster != null && monster.isActiveAndEnabled && Time.timeScale > 0f)
         {
-            float distance = Vector3.Distance(transform.position, monster.transform.position);
-            closeness = 1f - Mathf.Clamp01(distance / heartbeatDistance);
+            // measured from head height so the wall check matches what you'd see
+            closeness = MonsterCloseness.Get(transform.position + Vector3.up * 0.6f, monster, heartbeatDistance);
         }
 
         heart.pitch = Mathf.Lerp(1f, maxHeartRate, closeness);   // faster the closer it gets
