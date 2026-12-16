@@ -11,6 +11,7 @@ public class PlayerInteract : MonoBehaviour
     public static int[] code = { -1, -1, -1, -1 };
     public static int cluesFound;
     public static bool hasKey;
+    public static bool hasMaintenanceKey;
 
     Interactable target;
     string message;
@@ -22,6 +23,7 @@ public class PlayerInteract : MonoBehaviour
         for (int i = 0; i < code.Length; i++) code[i] = -1;
         cluesFound = 0;
         hasKey = false;
+        hasMaintenanceKey = false;
     }
 
     void Update()
