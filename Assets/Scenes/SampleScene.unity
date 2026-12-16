@@ -30766,6 +30766,17 @@ MonoBehaviour:
   buzzVolume: 0.2
   emergencyLightPrefix: Emergency
   playMonsterSteps: 0
+  monsterStepClips:
+  - {fileID: 8300000, guid: a81238135bd1c8444bcf600f6bf89c9c, type: 3}
+  - {fileID: 8300000, guid: 1e443058701c0364b9f637ba0994f987, type: 3}
+  - {fileID: 8300000, guid: 15976278849f12b4c8c6d869fe48b006, type: 3}
+  - {fileID: 8300000, guid: 617b5c2d2669b5d4e8e4ed8f8c21a05e, type: 3}
+  - {fileID: 8300000, guid: 1983f75f350454245b73fe7444cf70ea, type: 3}
+  - {fileID: 8300000, guid: 2ce5349b8f2f7334ab1b24a80f98bf5e, type: 3}
+  monsterStepVolume: 0.85
+  walkStride: 1.2
+  runStride: 1.9
+  monsterStepPitch: {x: 0.78, y: 0.9}
   monsterSteps: {fileID: 8300000, guid: 517dd67112c5c074caef3f86d3994a3d, type: 3}
   stepsVolume: 0.9
   stepsNormalSpeed: 2
@@ -35567,15 +35578,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 9108945298592953217, guid: 965d6de0ada858f44907944e6bf7142e, type: 3}
       propertyPath: m_LocalScale.x
-      value: 0.225
+      value: 0.25
       objectReference: {fileID: 0}
     - target: {fileID: 9108945298592953217, guid: 965d6de0ada858f44907944e6bf7142e, type: 3}
       propertyPath: m_LocalScale.y
-      value: 0.225
+      value: 0.25
       objectReference: {fileID: 0}
     - target: {fileID: 9108945298592953217, guid: 965d6de0ada858f44907944e6bf7142e, type: 3}
       propertyPath: m_LocalScale.z
-      value: 0.225
+      value: 0.25
       objectReference: {fileID: 0}
     - target: {fileID: 9108945298592953217, guid: 965d6de0ada858f44907944e6bf7142e, type: 3}
       propertyPath: m_LocalPosition.x
@@ -35817,6 +35828,145 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 2723912328109004537, guid: 85a86e585aa9b3544899b8a5012b0d4f, type: 3}
   m_PrefabInstance: {fileID: 9121517691385071371}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &904200001
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 904200002}
+  - component: {fileID: 904200003}
+  m_Layer: 0
+  m_Name: Hint Dialogue
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &904200002
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 904200001}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &904200003
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 904200001}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7498235d482f7c14caf3caf6f22bb737, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::HintDialogue
+  font: {fileID: 0}
+  lineTime: 4.5
+--- !u!1 &904300001
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 904300002}
+  - component: {fileID: 904300003}
+  m_Layer: 0
+  m_Name: Emergency Bulbs
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &904300002
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 904300001}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &904300003
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 904300001}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cffe1a366151eac4e9ba3bd2e31a4e29, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EmergencyBulbs
+  lightNamePrefix: Emergency_
+  maxCeilingDistance: 0.8
+  housingColor: {r: 0.12, g: 0.12, b: 0.13, a: 1}
+  bulbOffColor: {r: 0.25, g: 0.05, b: 0.05, a: 1}
+  glowStrength: 6
+--- !u!1 &904400001
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 904400002}
+  - component: {fileID: 904400003}
+  m_Layer: 0
+  m_Name: Server Lights
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &904400002
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 904400001}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &904400003
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 904400001}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 325a361e02a466d4ea900cb7dd175227, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ServerLights
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
@@ -35828,3 +35978,6 @@ SceneRoots:
   - {fileID: 1100475040}
   - {fileID: 1917219319}
   - {fileID: 904100002}
+  - {fileID: 904200002}
+  - {fileID: 904300002}
+  - {fileID: 904400002}
