@@ -5,7 +5,7 @@ using UnityEngine.AI;
 // Picking it up makes the monster go crazy and chase you faster.
 public class ElevatorKey : Interactable
 {
-    public float crazySpeed = 4.5f;   // player walks at 3 and sprints at 6
+    public float crazySpeed = 4f;     // player walks at 2.5 and sprints at 5
     public string message = "Got the lobby release keycard. Get back to the elevators. RUN.";
 
     public override string Prompt => "Press E to take the keycard";

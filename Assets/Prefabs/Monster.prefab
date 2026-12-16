@@ -448,7 +448,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 42cd5cb57e6193b42915f106d50ff447, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MonsterFollow
-  speed: 3.5
+  speed: 3
   catchDistance: 1.5
   updateRate: 0.1
   viewDistance: 15

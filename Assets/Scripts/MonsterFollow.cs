@@ -5,11 +5,12 @@ using UnityEngine.SceneManagement;
 public class MonsterFollow : MonoBehaviour
 {
     [Header("Monster Stats")]
-    public float speed = 3.5f;
+    public float speed = 3f;
     public float catchDistance = 1.5f;
     public float updateRate = 0.1f;
     public float turnSpeed = 540f;      // degrees per second; low values make it slide sideways around corners
     public float acceleration = 14f;
+    public float runAnimationSpeed = 2f;  // how fast it moves when the run animation plays at normal rate
 
     [Header("Vision")]
     public float viewDistance = 15f;            // with your flashlight on
@@ -119,7 +120,13 @@ public class MonsterFollow : MonoBehaviour
                 Wander();
         }
 
-        animator.SetFloat("Speed", agent.velocity.magnitude);
+        float moving = agent.velocity.magnitude;
+        animator.SetFloat("Speed", moving);
+
+        // play the run faster when it moves faster, so the feet don't slide over the floor
+        animator.speed = moving > 0.5f
+            ? Mathf.Clamp(moving / runAnimationSpeed, 0.6f, 2.5f)
+            : 1f;
     }
 
     void ChasePlayer()

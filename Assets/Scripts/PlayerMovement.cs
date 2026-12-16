@@ -3,8 +3,8 @@ using UnityEngine.InputSystem;
 
 public class PlayerMovement : MonoBehaviour
 {
-    public float speed = 3f;
-    public float sprintSpeed = 6f;
+    public float speed = 2.5f;
+    public float sprintSpeed = 5f;
     public float mouseSensitivity = 0.1f;
     public Transform cam;
 
