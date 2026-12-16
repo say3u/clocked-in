@@ -9,7 +9,7 @@ public class EmergencyBulbs : MonoBehaviour
     public float maxCeilingDistance = 0.8f;   // mounts on the ceiling if it's this close above the light
     public Color housingColor = new Color(0.12f, 0.12f, 0.13f);
     public Color bulbOffColor = new Color(0.25f, 0.05f, 0.05f);
-    public float glowStrength = 6f;
+    public float glowStrength = 1.6f;
 
     readonly List<(Light light, Material bulb)> bulbs = new List<(Light, Material)>();
 
@@ -24,22 +24,32 @@ public class EmergencyBulbs : MonoBehaviour
             if (Physics.Raycast(light.transform.position, Vector3.up, out RaycastHit hit, maxCeilingDistance, ~0, QueryTriggerInteraction.Ignore))
                 top = hit.point;
 
+            top = ClearSpot(top);
+            // the ceiling can be a different height over there, so find it again right above the new spot
+            Vector3 below = new Vector3(top.x, light.transform.position.y, top.z);
+            if (Physics.Raycast(below, Vector3.up, out RaycastHit ceiling, maxCeilingDistance + 0.5f, ~0, QueryTriggerInteraction.Ignore))
+                top = ceiling.point;
+            else if (CeilingFromLightBars(top, out float y))
+                top.y = y;
+
             var fixture = new GameObject(light.name + " Fixture");
             fixture.transform.SetParent(transform, false);
             fixture.transform.position = top;
 
-            // base plate on the ceiling
-            Part(PrimitiveType.Cube, fixture.transform, new Vector3(0f, -0.02f, 0f), new Vector3(0.24f, 0.04f, 0.14f), Material(lit, housingColor));
-            // metal cage around the bulb
-            Part(PrimitiveType.Cylinder, fixture.transform, new Vector3(0f, -0.045f, 0f), new Vector3(0.13f, 0.01f, 0.13f), Material(lit, housingColor));
+            // slim ceiling unit: dark housing with a flat red lens underneath
+            var housing = Material(lit, housingColor);
+            Part(PrimitiveType.Cube, fixture.transform, new Vector3(0f, -0.025f, 0f), new Vector3(0.34f, 0.05f, 0.11f), housing);
+            Part(PrimitiveType.Cube, fixture.transform, new Vector3(-0.155f, -0.04f, 0f), new Vector3(0.03f, 0.03f, 0.115f), housing);   // end caps
+            Part(PrimitiveType.Cube, fixture.transform, new Vector3(0.155f, -0.04f, 0f), new Vector3(0.03f, 0.03f, 0.115f), housing);
 
             var bulbMat = Material(lit, bulbOffColor);
+            bulbMat.SetFloat("_Smoothness", 0.85f);
             bulbMat.EnableKeyword("_EMISSION");
             bulbMat.globalIlluminationFlags = MaterialGlobalIlluminationFlags.None;
-            Part(PrimitiveType.Sphere, fixture.transform, new Vector3(0f, -0.08f, 0f), new Vector3(0.11f, 0.08f, 0.11f), bulbMat);
+            Part(PrimitiveType.Cube, fixture.transform, new Vector3(0f, -0.055f, 0f), new Vector3(0.28f, 0.02f, 0.085f), bulbMat);
 
-            // the light sits right under the bulb so it lights the room from the fixture
-            light.transform.position = top + Vector3.down * 0.16f;
+            // the light sits just under the lens so it lights the room from the fixture
+            light.transform.position = top + Vector3.down * 0.12f;
             bulbs.Add((light, bulbMat));
         }
     }
@@ -52,6 +62,40 @@ public class EmergencyBulbs : MonoBehaviour
             bulb.SetColor("_EmissionColor", light.color * on * glowStrength);
             bulb.SetColor("_BaseColor", on > 0f ? light.color : bulbOffColor);
         }
+    }
+
+    // the office ceiling has no collider in some rooms, so read its height off the nearest ceiling light bar
+    static bool CeilingFromLightBars(Vector3 spot, out float y)
+    {
+        y = 0f;
+        float best = 6f;
+        foreach (var r in FindObjectsByType<Renderer>(FindObjectsSortMode.None))
+        {
+            if (r.name != "Metal Housing") continue;
+            Vector3 c = r.bounds.center;
+            float d = new Vector2(c.x - spot.x, c.z - spot.z).magnitude;
+            if (d < best && Mathf.Abs(r.bounds.max.y - spot.y) < 1f) { best = d; y = r.bounds.max.y; }
+        }
+        return best < 6f;
+    }
+
+    // slide the fixture along the ceiling if a camera or another light is already there
+    static Vector3 ClearSpot(Vector3 spot)
+    {
+        var small = new List<Bounds>();
+        foreach (var r in FindObjectsByType<Renderer>(FindObjectsSortMode.None))
+        {
+            Bounds b = r.bounds;
+            if (b.size.x < 2f && b.size.z < 2f && b.size.y < 1f && Vector3.Distance(b.center, spot) < 1.5f) small.Add(b);
+        }
+        foreach (var offset in new[] { Vector3.zero, Vector3.right * 0.5f, Vector3.left * 0.5f, Vector3.forward * 0.5f, Vector3.back * 0.5f, Vector3.right * 0.8f, Vector3.left * 0.8f })
+        {
+            var area = new Bounds(spot + offset + Vector3.down * 0.05f, new Vector3(0.5f, 0.2f, 0.3f));
+            bool blocked = false;
+            foreach (var b in small) if (b.Intersects(area)) { blocked = true; break; }
+            if (!blocked) return spot + offset;
+        }
+        return spot;
     }
 
     static Material Material(Shader shader, Color color)
