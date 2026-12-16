@@ -166,12 +166,22 @@ public class GameAudio : MonoBehaviour
         Play(instance.powerOff, 1f);
     }
 
-    // emergency lights are switched on by PowerOutage; their buzz starts with them
+    // Keep environmental loops audible during notes; the pause menu still silences them.
     void LateUpdate()
     {
-        if (!powerIsOff || emergencyBuzz == null) return;
+        bool reading = ClueReader.IsReading && !PauseMenu.IsPaused &&
+            !GameOverScreen.IsShown && !ElevatorExit.Escaped;
+        if (hum != null) hum.ignoreListenerPause = reading;
+        if (drone != null) drone.ignoreListenerPause = reading;
+
+        if (emergencyBuzz == null) return;
         foreach (var s in buzzSources())
-            if (s.gameObject.activeInHierarchy && !s.isPlaying) s.Play();
+        {
+            if (s == null) continue;
+            s.ignoreListenerPause = reading;
+            if (powerIsOff && (!AudioListener.pause || reading) &&
+                s.gameObject.activeInHierarchy && !s.isPlaying) s.Play();
+        }
     }
 
     AudioSource[] cachedBuzz;
