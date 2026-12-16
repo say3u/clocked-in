@@ -54,6 +54,51 @@ ModelImporter:
       assembly: UnityEngine.CoreModule
       name: Metal.001
     second: {fileID: 2100000, guid: 89de7b4770a4e27418cab42806d37af6, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Poster Paper Back
+    second: {fileID: 2100000, guid: e7563dba03da0104e933dd0c1c99d1d1, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Poster Paper Back.001
+    second: {fileID: 2100000, guid: 71379848a5c34124bae9e993f1c6c183, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Poster Paper Back.002
+    second: {fileID: 2100000, guid: 0f9363c5cc0400d45ba50d020c12312d, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Poster Paper Back.003
+    second: {fileID: 2100000, guid: 365c0204e9a1899478a7f1040da45b1a, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Poster_01 Printed Image
+    second: {fileID: 2100000, guid: cf14c09f497fa8446b0ad9b3e36d76c3, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Poster_02 Printed Image
+    second: {fileID: 2100000, guid: 255dda4922f2c5641aafd633a6fb0e44, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Poster_03 Printed Image
+    second: {fileID: 2100000, guid: 0c2c5883ab2681b4d970727bf8c174de, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Poster_04 Printed Image
+    second: {fileID: 2100000, guid: c8cae5d8e4fb20c438835511e7c4b78e, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: material_1
+    second: {fileID: 2100000, guid: 2e05e6fdfb7d87a47975e44b0bfa9480, type: 2}
   materials:
     materialImportMode: 2
     materialName: 0
