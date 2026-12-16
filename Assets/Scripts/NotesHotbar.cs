@@ -13,6 +13,9 @@ public class NotesHotbar : MonoBehaviour
     [SerializeField] GameObject[] icons;
     [SerializeField] TMP_Text selectedTitle;
     [SerializeField] Outline[] borders;
+    [SerializeField, Range(0f, 1f)] float gameplayOpacity = .4f;
+
+    CanvasGroup visibility;
 
     static readonly Key[] numberKeys = { Key.Digit1, Key.Digit2, Key.Digit3, Key.Digit4, Key.Digit5, Key.Digit6, Key.Digit7 };
     static readonly Key[] numpadKeys = { Key.Numpad1, Key.Numpad2, Key.Numpad3, Key.Numpad4, Key.Numpad5, Key.Numpad6, Key.Numpad7 };
@@ -32,6 +35,9 @@ public class NotesHotbar : MonoBehaviour
     void Awake()
     {
         instance = this;
+        visibility = bar.GetComponent<CanvasGroup>();
+        if (visibility == null) visibility = bar.AddComponent<CanvasGroup>();
+        visibility.alpha = gameplayOpacity;
         for (int i = 0; i < slots.Length; i++)
         {
             int index = i;
@@ -117,10 +123,17 @@ public class NotesHotbar : MonoBehaviour
         RefreshTitle();
     }
 
+    void LateUpdate()
+    {
+        visibility.alpha = ClueReader.IsReading ? 1f : gameplayOpacity;
+        RefreshTitle();
+    }
+
     void RefreshTitle()
     {
         int index = hoveredIndex >= 0 && hoveredIndex < notes.Count ? hoveredIndex : selectedIndex;
-        selectedTitle.text = index >= 0 && index < notes.Count ? notes[index].title : "";
+        string title = ClueReader.IsReading && index >= 0 && index < notes.Count ? notes[index].title : "";
+        if (selectedTitle.text != title) selectedTitle.text = title;
     }
 
     void OnDestroy()
