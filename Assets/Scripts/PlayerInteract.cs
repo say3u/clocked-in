@@ -38,7 +38,7 @@ public class PlayerInteract : MonoBehaviour
         if (Physics.Raycast(transform.position, transform.forward, out RaycastHit hit, reach, ~0, QueryTriggerInteraction.Ignore))
         {
             var found = hit.collider.GetComponentInParent<Interactable>();
-            if (found != null && found.enabled) target = found;
+            if (found != null && found.CanInteract) target = found;
         }
 
         if (target != null && Keyboard.current.eKey.wasPressedThisFrame)
