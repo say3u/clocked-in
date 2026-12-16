@@ -254,7 +254,8 @@ public class IntroCutscene : MonoBehaviour
         if (overlay != null) StartCoroutine(FadeOutOverlay());
 
         var interact = player != null ? player.GetComponent<PlayerInteract>() : null;
-        if (interact != null && !string.IsNullOrEmpty(controlHint)) interact.ShowMessage(controlHint);
+        // the flashlight hint now comes from HintDialogue
+        if (interact != null && !string.IsNullOrEmpty(controlHint) && FindAnyObjectByType<HintDialogue>() == null) interact.ShowMessage(controlHint);
     }
 
     IEnumerator FadeOutOverlay()

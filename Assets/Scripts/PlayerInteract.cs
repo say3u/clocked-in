@@ -57,6 +57,7 @@ public class PlayerInteract : MonoBehaviour
 
     public void ShowMessage(string text)
     {
+        if (HintDialogue.Message(text, messageTime)) return;   // shown in the game's font when the hint UI is there
         message = text;
         messageTimer = messageTime;
     }

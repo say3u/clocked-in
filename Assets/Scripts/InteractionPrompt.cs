@@ -18,6 +18,8 @@ public class InteractionPrompt : MonoBehaviour
     {
         if (instance == null) return;
         if (string.IsNullOrEmpty(text)) { Hide(); return; }
+        // "E: Examine" -> key chip + action, same style as the other hints
+        if (text.Length > 2 && text[1] == ':') text = HintDialogue.Key(text.Substring(0, 1)) + text.Substring(2).Trim();
         if (instance.label.text != text) instance.label.text = text;
         if (!instance.label.gameObject.activeSelf) instance.label.gameObject.SetActive(true);
     }

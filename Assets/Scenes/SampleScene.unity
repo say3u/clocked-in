@@ -41302,8 +41302,7 @@ MonoBehaviour:
   - {fileID: 8300000, guid: 15976278849f12b4c8c6d869fe48b006, type: 3}
   - {fileID: 8300000, guid: 617b5c2d2669b5d4e8e4ed8f8c21a05e, type: 3}
   - {fileID: 8300000, guid: 1983f75f350454245b73fe7444cf70ea, type: 3}
-  - {fileID: 8300000, guid: 2ce5349b8f2f7334ab1b24a80f98bf5e, type: 3}
-  monsterStepVolume: 0.85
+  monsterStepVolume: 0.55
   walkStride: 1.2
   runStride: 1.9
   monsterStepPitch: {x: 0.78, y: 0.9}
@@ -47392,7 +47391,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7498235d482f7c14caf3caf6f22bb737, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::HintDialogue
-  font: {fileID: 0}
+  font: {fileID: 11400000, guid: 1bb1a6fcaf8f6174db5620035aa01981, type: 2}
   lineTime: 4.5
 --- !u!1 &904300001
 GameObject:

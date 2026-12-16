@@ -4,8 +4,8 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
-// Your character's thoughts at the bottom of the screen, with the key to press underneath.
-// Each line shows once, when it becomes useful (lights out, first chase, first clue...).
+// Keybind and feature hints at the bottom of the screen, each shown once when it becomes useful,
+// plus short messages from interactions (door unlocked, key picked up...).
 public class HintDialogue : MonoBehaviour
 {
     public TMP_FontAsset font;   // leave empty for the default font
@@ -43,14 +43,13 @@ public class HintDialogue : MonoBehaviour
 
         if (flashlight == null || !flashlight.IsOn)
         {
-            Say("It's pitch black... I need some light.", "[F]  Flashlight", 30f, "dark");
+            Say("", Key("F") + "Flashlight", 30f, "dark");
             while (flashlight != null && !flashlight.IsOn) yield return null;
             Skip("dark");
             yield return new WaitForSeconds(1f);
         }
 
-        Say("Where did everyone go? I have to find a way out.", "", lineTime, "start");
-        Say("", "[WASD]  Move      [Shift]  Run      [C]  Crouch      [E]  Interact", 6f, "controls");
+        Say("", Key("WASD") + "Move     " + Key("Shift") + "Sprint     " + Key("C") + "Crouch     " + Key("Esc") + "Pause", 6f, "controls");
     }
 
     void Update()
@@ -63,26 +62,47 @@ public class HintDialogue : MonoBehaviour
             if (chasing && !wasChasing && !everChased)
             {
                 everChased = true;
-                Interrupt("What is THAT?! RUN!", "[Shift]  Sprint", 3.5f, "run");
+                Interrupt("", Key("Shift") + "Sprint", 3.5f, "run");
             }
             if (!chasing && wasChasing && everChased)
-                Say("I think I lost it... it can't see me as far with the flashlight off.", "[F]  Flashlight off to hide", 6f, "lost");
+                Say("", Key("F") + "Flashlight off so it can't spot you from as far", 5f, "lost");
             wasChasing = chasing;
         }
 
         if (player.Tired && !wasTired && everChased)
-            Say("Can't... breathe... I need to lose it around a corner.", "", 4f, "tired");
+            Say("", "Out of stamina. Walk to recover", 3.5f, "tired");
         wasTired = player.Tired;
 
         int clues = PlayerInteract.cluesFound;
         if (clues > lastClues)
         {
-            if (clues == 1) Say("A number... this could be part of a code.", "[1-7]  Reread your notes", 5f, "firstclue");
-            bool codeDone = true;
-            foreach (int digit in PlayerInteract.code) if (digit < 0) codeDone = false;
-            if (codeDone) Say("That's all four numbers. There was a keypad by the lab...", "", 5f, "code");
+            if (clues == 1) Say("", Key("1-7") + "Reread your notes", 5f, "firstclue");
             lastClues = clues;
         }
+    }
+
+    // "F" -> a little key chip in front of the action
+    public static string Key(string key) => $"<color=#F2C46B><b>[{key}]</b></color>  ";
+
+    // short message from an interaction, on its own line above the hints
+    public static bool Message(string text, float seconds = 3f)
+    {
+        if (instance == null) return false;
+        instance.message.text = text;
+        instance.messageTimer = seconds;
+        return true;
+    }
+
+    float messageTimer;
+    TextMeshProUGUI message;
+    CanvasGroup messageGroup;
+
+    void LateUpdate()
+    {
+        if (messageGroup == null) return;
+        messageTimer -= Time.unscaledDeltaTime;
+        float target = messageTimer > 0f && !Hidden() ? 1f : 0f;
+        messageGroup.alpha = Mathf.MoveTowards(messageGroup.alpha, target, Time.unscaledDeltaTime * (target > 0f ? 6f : 2.5f));
     }
 
     // queue a line (each id only ever shows once)
@@ -156,8 +176,23 @@ public class HintDialogue : MonoBehaviour
         group.interactable = false;
         group.blocksRaycasts = false;
 
-        thought = MakeText(go.transform, "Thought", 40f, 175f, new Color(0.92f, 0.92f, 0.9f), FontStyles.Italic);
-        keyHint = MakeText(go.transform, "Key Hint", 28f, 125f, new Color(0.75f, 0.75f, 0.72f, 0.9f), FontStyles.Normal);
+        thought = MakeText(go.transform, "Thought", 34f, 175f, new Color(0.92f, 0.92f, 0.9f), FontStyles.Normal);
+        keyHint = MakeText(go.transform, "Key Hint", 30f, 125f, new Color(0.9f, 0.9f, 0.88f), FontStyles.Normal);
+
+        // messages get their own canvas group so they fade separately from the hints
+        var msgGo = new GameObject("Message Canvas");
+        msgGo.transform.SetParent(transform, false);
+        var msgCanvas = msgGo.AddComponent<Canvas>();
+        msgCanvas.renderMode = RenderMode.ScreenSpaceOverlay;
+        msgCanvas.sortingOrder = 301;
+        var msgScaler = msgGo.AddComponent<CanvasScaler>();
+        msgScaler.uiScaleMode = CanvasScaler.ScaleMode.ScaleWithScreenSize;
+        msgScaler.referenceResolution = new Vector2(1920f, 1080f);
+        messageGroup = msgGo.AddComponent<CanvasGroup>();
+        messageGroup.alpha = 0f;
+        messageGroup.interactable = false;
+        messageGroup.blocksRaycasts = false;
+        message = MakeText(msgGo.transform, "Message", 32f, 240f, Color.white, FontStyles.Normal);
     }
 
     TextMeshProUGUI MakeText(Transform parent, string name, float size, float y, Color color, FontStyles style)
@@ -171,8 +206,9 @@ public class HintDialogue : MonoBehaviour
         text.color = color;
         text.alignment = TextAlignmentOptions.Center;
         text.raycastTarget = false;
-        text.outlineWidth = 0.15f;
-        text.outlineColor = new Color32(0, 0, 0, 200);
+        text.outlineWidth = 0.18f;
+        text.outlineColor = new Color32(0, 0, 0, 220);
+        text.characterSpacing = 1f;
         var rt = text.rectTransform;
         rt.anchorMin = rt.anchorMax = new Vector2(0.5f, 0f);
         rt.sizeDelta = new Vector2(1600f, 60f);
