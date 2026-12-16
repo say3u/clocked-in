@@ -22,10 +22,10 @@ public class GameAudio : MonoBehaviour
 
     [Header("Ambience")]
     public AudioClip buildingHum;          // fades out when the power cuts
-    [Range(0f, 1f)] public float humVolume = 0.35f;
+    [Range(0f, 1f)] public float humVolume = 0.12f;
     public AudioClip outsideDrone;         // gets louder after the power cuts
-    [Range(0f, 1f)] public float droneVolumeBefore = 0.08f;
-    [Range(0f, 1f)] public float droneVolumeAfter = 0.28f;
+    [Range(0f, 1f)] public float droneVolumeBefore = 0.03f;
+    [Range(0f, 1f)] public float droneVolumeAfter = 0.12f;
 
     [Header("Emergency lights")]
     public AudioClip emergencyBuzz;
@@ -33,6 +33,7 @@ public class GameAudio : MonoBehaviour
     public string emergencyLightPrefix = "Emergency";
 
     [Header("Monster")]
+    public bool playMonsterSteps = false;   // off for now
     public AudioClip monsterSteps;
     [Range(0f, 1f)] public float stepsVolume = 0.9f;
     public float stepsNormalSpeed = 2f;    // the speed the footstep loop was recorded at
@@ -82,7 +83,7 @@ public class GameAudio : MonoBehaviour
             monsterAgent = monster.GetComponent<NavMeshAgent>();
             steps = Make3D(monster.gameObject, true, 2f, monsterHearingDistance);
             steps.clip = monsterSteps; steps.volume = 0f;
-            if (monsterSteps) steps.Play();
+            if (monsterSteps && playMonsterSteps) steps.Play();
             growl = Make3D(monster.gameObject, false, 2f, monsterHearingDistance);
         }
         growlTimer = Random.Range(growlEvery.x, growlEvery.y);
