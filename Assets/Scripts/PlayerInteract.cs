@@ -31,7 +31,7 @@ public class PlayerInteract : MonoBehaviour
         if (messageTimer > 0) messageTimer -= Time.deltaTime;
 
         target = null;
-        if (PauseMenu.IsPaused || GameOverScreen.IsShown || ElevatorExit.Escaped) return;
+        if (PauseMenu.IsPaused || GameOverScreen.IsShown || ElevatorExit.IsDeparting || ElevatorExit.Escaped) return;
         if (ClueReader.IsReading || ClueReader.ClosedFrame == Time.frameCount) return;
         if (CodeLock.IsOpen || CodeLock.ClosedFrame == Time.frameCount) return;
 
@@ -54,7 +54,7 @@ public class PlayerInteract : MonoBehaviour
     // temporary text, Isabelle can replace with real UI
     void OnGUI()
     {
-        if (PauseMenu.IsPaused || ElevatorExit.Escaped || ClueReader.IsReading) return;
+        if (PauseMenu.IsPaused || ElevatorExit.IsDeparting || ElevatorExit.Escaped || ClueReader.IsReading) return;
         if (target != null)
             GUI.Label(new Rect(Screen.width / 2 - 80, Screen.height / 2 + 20, 240, 30), target.Prompt);
         if (messageTimer > 0)

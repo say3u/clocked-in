@@ -49,6 +49,13 @@ public class PlayerMovement : MonoBehaviour
         lookUp = Mathf.Clamp(lookUp - mouse.y, -80, 80);
         cam.localRotation = Quaternion.Euler(lookUp, 0, 0);
 
+        // Let the player watch the doors close without walking during departure.
+        if (ElevatorExit.IsDeparting)
+        {
+            Sprinting = false;
+            return;
+        }
+
         // walk
         float x = 0, z = 0;
         if (Keyboard.current.wKey.isPressed) z += 1;

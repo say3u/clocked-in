@@ -30,8 +30,8 @@ public class PauseMenu : MonoBehaviour
         var keyboard = Keyboard.current;
         if (keyboard == null || !keyboard.escapeKey.wasPressedThisFrame) return;
 
-        // No pausing on the game-over screen
-        if (GameOverScreen.IsShown) return;
+        // End screens keep gameplay frozen.
+        if (GameOverScreen.IsShown || ElevatorExit.IsDeparting || ElevatorExit.Escaped) return;
 
         // Escape belongs to the note until it has closed, regardless of Update order.
         if (ClueReader.IsReading || ClueReader.ClosedFrame == Time.frameCount) return;
