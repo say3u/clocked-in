@@ -671,7 +671,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 488b917101dc3104cac9a94726162ccc, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ElevatorKey
-  crazySpeed: 4.4
+  crazySpeed: 4.6
   message: Got the lobby release keycard. Get back to the elevators. RUN.
 --- !u!1 &5129300030103039871
 GameObject:

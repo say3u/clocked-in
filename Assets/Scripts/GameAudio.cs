@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.AI;
 using UnityEngine.Audio;
@@ -36,10 +37,13 @@ public class GameAudio : MonoBehaviour
     [Header("Monster")]
     public bool playMonsterSteps = false;   // the old looping recording, replaced by the single steps below
     public AudioClip[] monsterStepClips;      // one heavy step each, played once per stride
-    [Range(0f, 1f)] public float monsterStepVolume = 0.85f;
+    [Range(0f, 1f)] public float monsterStepVolume = 0.55f;
     public float walkStride = 1.2f;           // meters between steps when it walks
     public float runStride = 1.9f;            // longer strides when it runs
     public Vector2 monsterStepPitch = new Vector2(0.78f, 0.9f);   // a bit lower than recorded so it sounds heavy
+    // where in each animation loop the feet touch down (measured from the foot bones)
+    public Vector2 walkFootLands = new Vector2(0.025f, 0.51f);
+    public Vector2 runFootLands = new Vector2(0.1f, 0.59f);
     public AudioClip monsterSteps;
     [Range(0f, 1f)] public float stepsVolume = 0.9f;
     public float stepsNormalSpeed = 2f;    // the speed the footstep loop was recorded at
@@ -54,27 +58,47 @@ public class GameAudio : MonoBehaviour
 
     static GameAudio instance;
 
-    // one footstep every stride, so the steps match how far it actually moved
+    // two footsteps per loop of its walk or run animation, so the sound lands with its feet at any speed
     void MonsterStride()
     {
         if (stepOne == null || monsterAgent == null || monsterStepClips == null || monsterStepClips.Length == 0) return;
-        if (!MonsterFollow.HasAppeared || !monsterAgent.enabled || Time.timeScale <= 0f) { strideDistance = 0f; return; }
+        if (monsterAnimator == null) monsterAnimator = monsterAI.GetComponentInChildren<Animator>();
+        if (!MonsterFollow.HasAppeared || !monsterAgent.enabled || Time.timeScale <= 0f || monsterAnimator == null) { lastStepPhase = -1; return; }
 
+        var state = monsterAnimator.GetCurrentAnimatorStateInfo(0);
+        bool walk = state.IsName("walk"), run = state.IsName("metarig|run");
         float speed = new Vector2(monsterAgent.velocity.x, monsterAgent.velocity.z).magnitude;
-        if (speed < 0.2f) { strideDistance = 0f; return; }
+        if (!(walk || run) || speed < 0.3f) { lastStepPhase = -1; return; }
 
-        float runAmount = Mathf.InverseLerp(monsterAI.wanderSpeed, monsterAI.speed, speed);
-        float stride = Mathf.Lerp(walkStride, runStride, runAmount);
-        strideDistance += speed * Time.deltaTime;
-        if (strideDistance < stride) return;
-        strideDistance -= stride;
+        // count foot landings passed so far; when the count goes up, a foot just came down
+        Vector2 lands = run ? runFootLands : walkFootLands;
+        float t = state.normalizedTime;
+        float loop = Mathf.Floor(t), inLoop = t - loop;
+        int phase = (int)loop * 2 + (inLoop >= lands.x ? 1 : 0) + (inLoop >= lands.y ? 1 : 0);
+        if (run != lastWasRun) lastStepPhase = -1;   // switched animation, start counting fresh
+        lastWasRun = run;
+        if (lastStepPhase >= 0 && phase > lastStepPhase)
+            PlayMonsterStep(Mathf.InverseLerp(monsterAI.wanderSpeed, monsterAI.speed, speed));
+        lastStepPhase = phase;
+    }
 
+    Animator monsterAnimator;
+    int lastStepPhase = -1;
+    bool lastWasRun;
+
+    public static int MonsterStepCount { get; private set; }   // for testing
+
+    void PlayMonsterStep(float runAmount)
+    {
+        MonsterStepCount++;
         int pick = Random.Range(0, monsterStepClips.Length);
         if (pick == lastStepClip && monsterStepClips.Length > 1) pick = (pick + 1) % monsterStepClips.Length;
         lastStepClip = pick;
         stepOne.pitch = Random.Range(monsterStepPitch.x, monsterStepPitch.y);
-        stepOne.PlayOneShot(monsterStepClips[pick], monsterStepVolume * Mathf.Lerp(0.7f, 1f, runAmount));
+        stepOne.PlayOneShot(monsterStepClips[pick], monsterStepVolume * Mathf.Lerp(0.75f, 1f, runAmount));
     }
+
+
     AudioSource ui, hum, drone;
     AudioSource steps, growl, stepOne;
     float strideDistance;

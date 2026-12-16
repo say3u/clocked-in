@@ -5,17 +5,17 @@ using UnityEngine.SceneManagement;
 public class MonsterFollow : MonoBehaviour
 {
     [Header("Monster Stats")]
-    public float speed = 3.6f;           // chase speed (clues and the elevator key raise this)
-    public float wanderSpeed = 1.8f;    // slow, unaware: slower than you walk so you can sneak around it
-    public float searchSpeed = 2.6f;    // lost you: heading to where it last saw you
+    public float speed = 3.75f;           // chase speed (clues and the elevator key raise this)
+    public float wanderSpeed = 1.9f;    // slow, unaware: slower than you walk so you can sneak around it
+    public float searchSpeed = 2.75f;    // lost you: heading to where it last saw you
     public float alertTime = 1f;        // when it spots you it stops, screeches and roars before running (your head start)
     public float searchLookTime = 3.9f; // looks around where it lost you (the search animation) before wandering again
     public float catchDistance = 1.5f;
     public float updateRate = 0.1f;
     public float turnSpeed = 1080f;      // degrees per second; low values make it slide sideways around corners
     public float acceleration = 40f;    // high = it changes direction sharply instead of drifting wide around corners
-    public float runAnimationSpeed = 5.6f;    // how fast it moves when the run animation plays at normal rate (higher = slower legs)
-    public float walkAnimationSpeed = 3.2f; // same for the walk (used while wandering and searching)
+    public float runAnimationSpeed = 5.85f;    // how fast it moves when the run animation plays at normal rate (higher = slower legs)
+    public float walkAnimationSpeed = 3.35f; // same for the walk (used while wandering and searching)
 
     [Header("Gets faster with every clue you pick up")]
     [Header("Appears when the power cuts at midnight")]
@@ -26,7 +26,7 @@ public class MonsterFollow : MonoBehaviour
     private Vector3 placedAt;
 
     public float speedPerClue = 0.1f;
-    public float maxClueSpeed = 4.2f;   // stays under your sprint; the elevator key pushes it past this
+    public float maxClueSpeed = 4.4f;   // stays under your sprint; the elevator key pushes it past this
 
     [Header("Vision")]
     public float viewDistance = 15f;            // with your flashlight on
