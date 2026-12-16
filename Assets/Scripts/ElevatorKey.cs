@@ -13,6 +13,7 @@ public class ElevatorKey : Interactable
     public override void Interact(PlayerInteract player)
     {
         PlayerInteract.hasKey = true;
+        GameAudio.KeyPickup();
         player.ShowMessage(message);
 
         var monster = FindAnyObjectByType<MonsterFollow>();

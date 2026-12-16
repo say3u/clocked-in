@@ -1,0 +1,190 @@
+using UnityEngine;
+using UnityEngine.AI;
+using UnityEngine.Audio;
+
+// All the game's sounds in one place. Put one in the scene (the "Game Audio" object).
+// Other scripts call one line, e.g. GameAudio.KeypadBeep(), and this does the rest.
+// It also runs the looping sounds: the building hum, the outside drone,
+// the emergency light buzz, and the monster's footsteps and growls.
+public class GameAudio : MonoBehaviour
+{
+    public AudioMixerGroup output;   // the SFX group in MainMixer, so the volume slider works
+
+    [Header("One-shots")]
+    public AudioClip keypadBeep;
+    public AudioClip keypadWrong;
+    public AudioClip keypadCorrect;
+    public AudioClip keyPickup;
+    public AudioClip elevatorDing;
+    public AudioClip paperRustle;
+    public AudioClip flashlightClick;
+    public AudioClip powerOff;
+
+    [Header("Ambience")]
+    public AudioClip buildingHum;          // fades out when the power cuts
+    [Range(0f, 1f)] public float humVolume = 0.35f;
+    public AudioClip outsideDrone;         // gets louder after the power cuts
+    [Range(0f, 1f)] public float droneVolumeBefore = 0.15f;
+    [Range(0f, 1f)] public float droneVolumeAfter = 0.45f;
+
+    [Header("Emergency lights")]
+    public AudioClip emergencyBuzz;
+    [Range(0f, 1f)] public float buzzVolume = 0.35f;
+    public string emergencyLightPrefix = "Emergency";
+
+    [Header("Monster")]
+    public AudioClip monsterSteps;
+    [Range(0f, 1f)] public float stepsVolume = 0.9f;
+    public float stepsNormalSpeed = 2f;    // the speed the footstep loop was recorded at
+    public AudioClip monsterGrowl;
+    public AudioClip monsterRoar;
+    [Range(0f, 1f)] public float growlVolume = 0.8f;
+    public Vector2 growlEvery = new Vector2(7f, 15f);
+    public float monsterHearingDistance = 22f;
+
+    static GameAudio instance;
+    AudioSource ui, hum, drone;
+    AudioSource steps, growl;
+    NavMeshAgent monsterAgent;
+    bool powerIsOff;
+    float growlTimer;
+
+    [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+    static void ResetStatics() => instance = null;
+
+    void Awake()
+    {
+        instance = this;
+        ui = Make2D(false);
+        ui.ignoreListenerPause = true;   // keypad and paper still sound while a clue has the game paused
+    }
+
+    void Start()
+    {
+        hum = Make2D(true); hum.clip = buildingHum; hum.volume = humVolume; if (buildingHum) hum.Play();
+        drone = Make2D(true); drone.clip = outsideDrone; drone.volume = droneVolumeBefore; if (outsideDrone) drone.Play();
+
+        // a buzz on every emergency light; it only sounds while the light is on
+        foreach (var l in FindObjectsByType<Light>(FindObjectsInactive.Include))
+        {
+            if (emergencyBuzz == null || !l.name.StartsWith(emergencyLightPrefix)) continue;
+            var s = Make3D(l.gameObject, true, 1f, 8f);
+            s.clip = emergencyBuzz; s.volume = buzzVolume;
+            s.time = Random.Range(0f, emergencyBuzz.length);   // so they don't all hum in sync
+            s.playOnAwake = true;
+            if (l.gameObject.activeInHierarchy) s.Play();
+        }
+
+        var monster = FindAnyObjectByType<MonsterFollow>();
+        if (monster != null)
+        {
+            monsterAgent = monster.GetComponent<NavMeshAgent>();
+            steps = Make3D(monster.gameObject, true, 2f, monsterHearingDistance);
+            steps.clip = monsterSteps; steps.volume = 0f;
+            if (monsterSteps) steps.Play();
+            growl = Make3D(monster.gameObject, false, 2f, monsterHearingDistance);
+        }
+        growlTimer = Random.Range(growlEvery.x, growlEvery.y);
+    }
+
+    void Update()
+    {
+        // ambience crossfade after the power cut
+        float droneTarget = powerIsOff ? droneVolumeAfter : droneVolumeBefore;
+        if (drone) drone.volume = Mathf.MoveTowards(drone.volume, droneTarget, Time.deltaTime * 0.2f);
+        if (hum && powerIsOff) hum.volume = Mathf.MoveTowards(hum.volume, 0f, Time.deltaTime * 0.5f);
+
+        // monster footsteps follow how fast it is actually moving
+        if (steps != null && Time.timeScale <= 0f) steps.volume = 0f;   // caught or escaped: the game is frozen
+        else if (steps != null && monsterAgent != null)
+        {
+            float speed = monsterAgent.velocity.magnitude;
+            float target = speed > 0.2f ? stepsVolume : 0f;
+            steps.volume = Mathf.MoveTowards(steps.volume, target, Time.deltaTime * 4f);
+            steps.pitch = Mathf.Clamp(speed / stepsNormalSpeed, 0.8f, 1.6f);
+        }
+
+        // a growl every so often, so you hear it before you see it
+        if (growl != null && monsterGrowl != null && Time.timeScale > 0f)
+        {
+            growlTimer -= Time.deltaTime;
+            if (growlTimer <= 0f)
+            {
+                growl.pitch = Random.Range(0.85f, 1.05f);
+                growl.PlayOneShot(monsterGrowl, growlVolume);
+                growlTimer = Random.Range(growlEvery.x, growlEvery.y);
+            }
+        }
+    }
+
+    AudioSource Make2D(bool loop)
+    {
+        var s = gameObject.AddComponent<AudioSource>();
+        s.outputAudioMixerGroup = output; s.loop = loop; s.playOnAwake = false; s.spatialBlend = 0f;
+        return s;
+    }
+
+    AudioSource Make3D(GameObject on, bool loop, float minDist, float maxDist)
+    {
+        var s = on.AddComponent<AudioSource>();
+        s.outputAudioMixerGroup = output; s.loop = loop; s.playOnAwake = false;
+        s.spatialBlend = 1f; s.rolloffMode = AudioRolloffMode.Linear; s.minDistance = minDist; s.maxDistance = maxDist;
+        s.dopplerLevel = 0f;
+        return s;
+    }
+
+    static void Play(AudioClip clip, float volume = 1f, float pitchJitter = 0f)
+    {
+        if (instance == null || clip == null) return;
+        instance.ui.pitch = 1f + Random.Range(-pitchJitter, pitchJitter);
+        instance.ui.PlayOneShot(clip, volume);
+    }
+
+    // ---- called from other scripts ----
+    public static void KeypadBeep() => Play(instance ? instance.keypadBeep : null, 0.6f, 0.04f);
+    public static void KeypadWrong() => Play(instance ? instance.keypadWrong : null, 0.8f);
+    public static void KeypadCorrect() => Play(instance ? instance.keypadCorrect : null, 0.8f);
+    public static void PaperRustle() => Play(instance ? instance.paperRustle : null, 0.8f, 0.05f);
+    public static void FlashlightClick() => Play(instance ? instance.flashlightClick : null, 0.6f, 0.05f);
+    public static void ElevatorDing() => Play(instance ? instance.elevatorDing : null, 0.9f);
+
+    public static void KeyPickup()
+    {
+        Play(instance ? instance.keyPickup : null, 0.9f);
+        // the monster knows: it roars from wherever it is
+        if (instance != null && instance.growl != null && instance.monsterRoar != null)
+        {
+            instance.growl.pitch = 0.9f;
+            instance.growl.PlayOneShot(instance.monsterRoar, 1f);
+        }
+    }
+
+    public static void PowerOff()
+    {
+        if (instance == null) return;
+        instance.powerIsOff = true;
+        Play(instance.powerOff, 1f);
+    }
+
+    // emergency lights are switched on by PowerOutage; their buzz starts with them
+    void LateUpdate()
+    {
+        if (!powerIsOff || emergencyBuzz == null) return;
+        foreach (var s in buzzSources())
+            if (s.gameObject.activeInHierarchy && !s.isPlaying) s.Play();
+    }
+
+    AudioSource[] cachedBuzz;
+    AudioSource[] buzzSources()
+    {
+        if (cachedBuzz == null)
+        {
+            var list = new System.Collections.Generic.List<AudioSource>();
+            foreach (var l in FindObjectsByType<Light>(FindObjectsInactive.Include))
+                if (l.name.StartsWith(emergencyLightPrefix))
+                    foreach (var s in l.GetComponents<AudioSource>()) if (s.clip == emergencyBuzz) list.Add(s);
+            cachedBuzz = list.ToArray();
+        }
+        return cachedBuzz;
+    }
+}

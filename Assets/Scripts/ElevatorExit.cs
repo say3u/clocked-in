@@ -26,6 +26,7 @@ public class ElevatorExit : Interactable
         }
 
         Escaped = true;
+        GameAudio.ElevatorDing();
         Time.timeScale = 0f;   // freezes the monster too
 
         var movement = FindAnyObjectByType<PlayerMovement>();

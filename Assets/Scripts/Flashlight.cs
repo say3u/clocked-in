@@ -51,6 +51,7 @@ public class Flashlight : MonoBehaviour
         if (Keyboard.current.fKey.wasPressedThisFrame)
         {
             flashlight.enabled = !flashlight.enabled;
+            GameAudio.FlashlightClick();
         }
 
         if (bounce != null) bounce.enabled = flashlight.enabled;

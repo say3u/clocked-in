@@ -51,7 +51,7 @@ public class CodeLock : Interactable
     void OnType(char c)
     {
         if (!IsOpen || PauseMenu.IsPaused) return;
-        if (char.IsDigit(c) && typed.Length < correctCode.Length) typed += c;
+        if (char.IsDigit(c) && typed.Length < correctCode.Length) { typed += c; GameAudio.KeypadBeep(); }
     }
 
     void Update()
@@ -74,6 +74,7 @@ public class CodeLock : Interactable
     {
         if (typed == correctCode)
         {
+            GameAudio.KeypadCorrect();
             Close();
             if (door != null) door.SetActive(false);
             var interact = FindAnyObjectByType<PlayerInteract>();
@@ -83,6 +84,7 @@ public class CodeLock : Interactable
         else
         {
             typed = "";
+            GameAudio.KeypadWrong();
             status = "Wrong code";
             statusTimer = 1.5f;
         }

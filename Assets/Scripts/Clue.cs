@@ -13,6 +13,7 @@ public class Clue : Interactable
     public override void Interact(PlayerInteract player)
     {
         if (!ClueReader.Show(title, message)) return;
+        GameAudio.PaperRustle();
 
         if (codePosition >= 0 && codePosition < PlayerInteract.code.Length)
             PlayerInteract.code[codePosition] = digit;

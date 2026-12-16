@@ -56,6 +56,7 @@ public class PowerOutage : MonoBehaviour
 
         // Complete blackout
         SetLighting(0f);
+        GameAudio.PowerOff();
 
         Debug.Log("Power outage started");
 
