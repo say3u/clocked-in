@@ -6,7 +6,7 @@ using UnityEngine.InputSystem;
 public class CodeLock : Interactable
 {
     public string correctCode = "1234";   // must match the clue digits, in order
-    public GameObject door;               // the lab door, hidden when the code is right
+    public GameObject door;               // the door leaf, with its origin at the hinge
 
     public static bool IsOpen { get; private set; }
     public static int ClosedFrame { get; private set; } = -1;
@@ -76,7 +76,12 @@ public class CodeLock : Interactable
         {
             GameAudio.KeypadCorrect();
             Close();
-            if (door != null) door.SetActive(false);
+            if (door != null)
+            {
+                if (!door.TryGetComponent<HingedDoor>(out var hingedDoor))
+                    hingedDoor = door.AddComponent<HingedDoor>();
+                hingedDoor.Open();
+            }
             var interact = FindAnyObjectByType<PlayerInteract>();
             if (interact != null) interact.ShowMessage("The lab door unlocked");
             enabled = false;   // keypad can't be used again
