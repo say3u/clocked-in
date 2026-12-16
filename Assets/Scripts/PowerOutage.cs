@@ -7,6 +7,7 @@ public class PowerOutage : MonoBehaviour
     [SerializeField] private Light directionalLight;
     [SerializeField] private float outageDelay = 25f;
     [SerializeField] private float flickerDuration = 5f;
+    [SerializeField] private OfficeCeilingLights ceilingLights;
 
     [Header("Emergency Lights")]
     [SerializeField] private GameObject emergencyLights;
@@ -95,6 +96,8 @@ public class PowerOutage : MonoBehaviour
 
     private void SetLighting(float brightness)
     {
+        if (ceilingLights != null) ceilingLights.SetBrightness(brightness);
+
         directionalLight.intensity =
             originalIntensity * brightness;
 
