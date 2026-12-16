@@ -18,6 +18,11 @@ public class MonsterFollow : MonoBehaviour
     public float eyeHeight = 1.6f;
     public LayerMask obstructionMask;
 
+    [Header("Chase Memory")]
+    public float lostSightGraceTime = 3f;
+
+    private float lostSightTimer;
+
     [Header("Wandering")]
     public float wanderRadius = 10f;
 
@@ -71,8 +76,18 @@ public class MonsterFollow : MonoBehaviour
         if (caughtPlayer || !agent.isOnNavMesh)
             return;
 
-        if (CanSeePlayer())
+        bool canSeePlayer = CanSeePlayer();
+
+        if (canSeePlayer)
         {
+            lostSightTimer = lostSightGraceTime;
+            ChasePlayer();
+        }
+        else if (lostSightTimer > 0f) 
+        // Monster still chases for a second rather than immediately stopping the chase
+        // if player leaves line of sight
+        {
+            lostSightTimer -= Time.deltaTime;
             ChasePlayer();
         }
         else
