@@ -10,6 +10,7 @@ public static class MonsterCloseness
 
     public static float Get(Vector3 from, MonsterFollow monster, float range)
     {
+        if (!MonsterFollow.HasAppeared) return 0f;   // it isn't there until the power cuts
         float distance = Vector3.Distance(from, monster.transform.position);
         if (IsBehindWall(from, monster)) distance *= WallMultiplier;
         return 1f - Mathf.Clamp01(distance / range);

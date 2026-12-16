@@ -40,14 +40,19 @@ public class GameAudio : MonoBehaviour
     public AudioClip monsterGrowl;
     public AudioClip jumpscareSting;   // plays when the monster catches you
     public AudioClip monsterRoar;
-    [Range(0f, 1f)] public float growlVolume = 0.8f;
-    public Vector2 growlEvery = new Vector2(7f, 15f);
+    [Range(0f, 1f)] public float growlVolume = 0.55f;
+    public Vector2 growlEvery = new Vector2(15f, 30f);
+    [Range(0f, 1f)] public float spottedRoarVolume = 0.9f;   // roars when it spots you and starts chasing
+    public float spottedRoarCooldown = 12f;
     public float monsterHearingDistance = 22f;
 
     static GameAudio instance;
     AudioSource ui, hum, drone;
     AudioSource steps, growl;
     NavMeshAgent monsterAgent;
+    MonsterFollow monsterAI;
+    bool wasChasing;
+    float lastSpottedRoar = -999f;
     bool powerIsOff;
     float growlTimer;
 
@@ -81,6 +86,7 @@ public class GameAudio : MonoBehaviour
         if (monster != null)
         {
             monsterAgent = monster.GetComponent<NavMeshAgent>();
+            monsterAI = monster;
             steps = Make3D(monster.gameObject, true, 2f, monsterHearingDistance);
             steps.clip = monsterSteps; steps.volume = 0f;
             if (monsterSteps && playMonsterSteps) steps.Play();
@@ -106,8 +112,19 @@ public class GameAudio : MonoBehaviour
             steps.pitch = Mathf.Clamp(speed / stepsNormalSpeed, 0.8f, 1.6f);
         }
 
-        // a growl every so often, so you hear it before you see it
-        if (growl != null && monsterGrowl != null && Time.timeScale > 0f)
+        // it roars when it spots you; no idle growls while it's chasing
+        bool chasing = monsterAI != null && monsterAI.isActiveAndEnabled && monsterAI.IsChasing;
+        if (chasing && !wasChasing && growl != null && monsterRoar != null && Time.timeScale > 0f &&
+            Time.time - lastSpottedRoar > spottedRoarCooldown)
+        {
+            growl.pitch = Random.Range(0.95f, 1.05f);
+            growl.PlayOneShot(monsterRoar, spottedRoarVolume);
+            lastSpottedRoar = Time.time;
+        }
+        wasChasing = chasing;
+
+        // a growl every so often, so you hear it before you see it (not before it has appeared)
+        if (growl != null && monsterGrowl != null && Time.timeScale > 0f && !chasing && MonsterFollow.HasAppeared)
         {
             growlTimer -= Time.deltaTime;
             if (growlTimer <= 0f)

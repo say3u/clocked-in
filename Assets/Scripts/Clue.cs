@@ -24,6 +24,7 @@ public class Clue : Interactable
             Debug.LogWarning(name + " has a codePosition outside 0 to " + (PlayerInteract.code.Length - 1));
 
         PlayerInteract.cluesFound++;
+        MonsterFollow.ClueFound();   // it gets a little faster with every clue
         CompletePickup();
         Destroy(gameObject);
     }
