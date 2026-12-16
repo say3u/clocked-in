@@ -17,6 +17,8 @@ public class Flashlight : MonoBehaviour
     Light flashlight;
     Light bounce;
 
+    public bool IsOn => flashlight != null && flashlight.enabled;   // the monster spots you farther away when it's on
+
     void Start()
     {
         flashlight = GetComponent<Light>();
