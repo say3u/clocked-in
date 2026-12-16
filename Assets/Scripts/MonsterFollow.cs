@@ -132,7 +132,7 @@ public class MonsterFollow : MonoBehaviour
 
         if (FindAnyObjectByType<GameOverScreen>() != null)
         {
-            GameOverScreen.Show();
+            CaughtJumpscare.Play(this);
         }
         else
         {

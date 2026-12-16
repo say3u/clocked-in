@@ -37,6 +37,7 @@ public class GameAudio : MonoBehaviour
     [Range(0f, 1f)] public float stepsVolume = 0.9f;
     public float stepsNormalSpeed = 2f;    // the speed the footstep loop was recorded at
     public AudioClip monsterGrowl;
+    public AudioClip jumpscareSting;   // plays when the monster catches you
     public AudioClip monsterRoar;
     [Range(0f, 1f)] public float growlVolume = 0.8f;
     public Vector2 growlEvery = new Vector2(7f, 15f);
@@ -146,6 +147,7 @@ public class GameAudio : MonoBehaviour
     public static void KeypadCorrect() => Play(instance ? instance.keypadCorrect : null, 0.8f);
     public static void PaperRustle() => Play(instance ? instance.paperRustle : null, 1f, 0.05f);
     public static void FlashlightClick() => Play(instance ? instance.flashlightClick : null, 1f, 0.05f);
+    public static void CaughtRoar() => Play(instance ? (instance.jumpscareSting ? instance.jumpscareSting : instance.monsterRoar) : null, 1f);
     public static void ElevatorDing() => Play(instance ? instance.elevatorDing : null, 0.9f);
 
     public static void KeyPickup()
