@@ -12729,6 +12729,7 @@ Transform:
   - {fileID: 288588450409729028}
   - {fileID: 658203004}
   - {fileID: 9121517691385071372}
+  - {fileID: 1052269720}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!64 &774649605
@@ -15642,6 +15643,82 @@ MeshCollider:
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 2f5f69b42ad9b714a9dd9c3f0e7bda6f, type: 3}
   m_PrefabInstance: {fileID: 355710165}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1001 &1052269719
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 769302462}
+    m_Modifications:
+    - target: {fileID: 6016087580791564110, guid: fb6b92c41ed02604fb566759afab0427, type: 3}
+      propertyPath: m_Name
+      value: Clue - Manager Participant Records
+      objectReference: {fileID: 0}
+    - target: {fileID: 7023587401938712246, guid: fb6b92c41ed02604fb566759afab0427, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 10.6
+      objectReference: {fileID: 0}
+    - target: {fileID: 7023587401938712246, guid: fb6b92c41ed02604fb566759afab0427, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0.8974501
+      objectReference: {fileID: 0}
+    - target: {fileID: 7023587401938712246, guid: fb6b92c41ed02604fb566759afab0427, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: -8.12
+      objectReference: {fileID: 0}
+    - target: {fileID: 7023587401938712246, guid: fb6b92c41ed02604fb566759afab0427, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 0.9975641
+      objectReference: {fileID: 0}
+    - target: {fileID: 7023587401938712246, guid: fb6b92c41ed02604fb566759afab0427, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7023587401938712246, guid: fb6b92c41ed02604fb566759afab0427, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: -0.06975647
+      objectReference: {fileID: 0}
+    - target: {fileID: 7023587401938712246, guid: fb6b92c41ed02604fb566759afab0427, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7023587401938712246, guid: fb6b92c41ed02604fb566759afab0427, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7023587401938712246, guid: fb6b92c41ed02604fb566759afab0427, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7023587401938712246, guid: fb6b92c41ed02604fb566759afab0427, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7409098783278650636, guid: fb6b92c41ed02604fb566759afab0427, type: 3}
+      propertyPath: m_fontColor32.rgba
+      value: 4279045901
+      objectReference: {fileID: 0}
+    - target: {fileID: 7409098783278650636, guid: fb6b92c41ed02604fb566759afab0427, type: 3}
+      propertyPath: m_TextStyleHashCode
+      value: -1183493901
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 6993282080992640773, guid: fb6b92c41ed02604fb566759afab0427, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 0}
+    - targetCorrespondingSourceObject: {fileID: 1898067780927031933, guid: fb6b92c41ed02604fb566759afab0427, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 0}
+  m_SourcePrefab: {fileID: 100100000, guid: fb6b92c41ed02604fb566759afab0427, type: 3}
+--- !u!4 &1052269720 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 7023587401938712246, guid: fb6b92c41ed02604fb566759afab0427, type: 3}
+  m_PrefabInstance: {fileID: 1052269719}
   m_PrefabAsset: {fileID: 0}
 --- !u!64 &1066121597
 MeshCollider:
@@ -25837,7 +25914,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2bf6c7fa9055bc740a9f5e67e962f1a1, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CodeLock
-  correctCode: 4000
+  correctCode: 4719
   door: {fileID: 1956394343}
 --- !u!65 &1956394347
 BoxCollider:
