@@ -12745,6 +12745,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 769302462}
+  - component: {fileID: 769302463}
   m_Layer: 0
   m_Name: GAMEPLAY
   m_TagString: Untagged
@@ -12780,6 +12781,26 @@ Transform:
   - {fileID: 1120883064}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &769302463
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 769302461}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6b305c782dfb4f52a83d6d3058723fc2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ClueSequence
+  pickups:
+  - {fileID: 4865962416014396831}
+  - {fileID: 1590183429}
+  - {fileID: 5277092857887723731}
+  - {fileID: 1688803277}
+  - {fileID: 288588450409729030}
+  - {fileID: 1052269721}
+  - {fileID: 1563301837}
 --- !u!64 &774649605
 MeshCollider:
   m_ObjectHideFlags: 0
@@ -15700,6 +15721,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 769302462}
     m_Modifications:
+    - target: {fileID: 1228880494291684163, guid: fb6b92c41ed02604fb566759afab0427, type: 3}
+      propertyPath: m_Enabled
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 6016087580791564110, guid: fb6b92c41ed02604fb566759afab0427, type: 3}
       propertyPath: m_Name
       value: Clue - Manager Participant Records
@@ -15768,6 +15793,17 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 7023587401938712246, guid: fb6b92c41ed02604fb566759afab0427, type: 3}
   m_PrefabInstance: {fileID: 1052269719}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &1052269721 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 3876600408289566824, guid: fb6b92c41ed02604fb566759afab0427, type: 3}
+  m_PrefabInstance: {fileID: 1052269719}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a907ac85b490e084d869293631108820, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Clue
 --- !u!64 &1066121597
 MeshCollider:
   m_ObjectHideFlags: 0
@@ -20530,6 +20566,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 4600232877154040993, guid: a99378c9fb370f0419575a92fbe74a3a, type: 3}
+      propertyPath: m_Enabled
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 6422694426914031206, guid: a99378c9fb370f0419575a92fbe74a3a, type: 3}
       propertyPath: m_Name
       value: Clue - Lab Final Research Log
@@ -20551,6 +20591,17 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 2049350632485901629, guid: a99378c9fb370f0419575a92fbe74a3a, type: 3}
   m_PrefabInstance: {fileID: 1563301835}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &1563301837 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 254467225224322614, guid: a99378c9fb370f0419575a92fbe74a3a, type: 3}
+  m_PrefabInstance: {fileID: 1563301835}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a907ac85b490e084d869293631108820, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Clue
 --- !u!64 &1567862014
 MeshCollider:
   m_ObjectHideFlags: 0
@@ -21067,6 +21118,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 2047309804225832775, guid: a5453ec99f53dba4a9a7dce78c621c69, type: 3}
+      propertyPath: m_Enabled
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 2688802787920889469, guid: a5453ec99f53dba4a9a7dce78c621c69, type: 3}
       propertyPath: m_fontSize
       value: 0.1
@@ -21088,6 +21143,17 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 436841451882348952, guid: a5453ec99f53dba4a9a7dce78c621c69, type: 3}
   m_PrefabInstance: {fileID: 1590183427}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &1590183429 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 8265957811409460126, guid: a5453ec99f53dba4a9a7dce78c621c69, type: 3}
+  m_PrefabInstance: {fileID: 1590183427}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a907ac85b490e084d869293631108820, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Clue
 --- !u!64 &1591390787
 MeshCollider:
   m_ObjectHideFlags: 0
@@ -22586,6 +22652,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 8821033772047858704, guid: f3ce3fdd921403d45979f488cce3a622, type: 3}
+      propertyPath: m_Enabled
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 8871629536915365389, guid: f3ce3fdd921403d45979f488cce3a622, type: 3}
       propertyPath: m_Name
       value: Clue - Server Night Program Email
@@ -22606,6 +22676,17 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 5708059349754994480, guid: f3ce3fdd921403d45979f488cce3a622, type: 3}
   m_PrefabInstance: {fileID: 1688803275}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &1688803277 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 7136384912696522334, guid: f3ce3fdd921403d45979f488cce3a622, type: 3}
+  m_PrefabInstance: {fileID: 1688803275}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a907ac85b490e084d869293631108820, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Clue
 --- !u!1 &1704009808 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 5927684312720067066, guid: 2f5f69b42ad9b714a9dd9c3f0e7bda6f, type: 3}
@@ -28417,6 +28498,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Clue - Storage Maintenance Master Key
       objectReference: {fileID: 0}
+    - target: {fileID: 8363265475467025354, guid: 6ddd367fe04363e4ebae457f995247b9, type: 3}
+      propertyPath: m_Enabled
+      value: 0
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -28430,6 +28515,17 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 2179030733225999608, guid: 6ddd367fe04363e4ebae457f995247b9, type: 3}
   m_PrefabInstance: {fileID: 288588450409729027}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &288588450409729030 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 2584119237252731021, guid: 6ddd367fe04363e4ebae457f995247b9, type: 3}
+  m_PrefabInstance: {fileID: 288588450409729027}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 88afa46c5b0da7644a46acdf94fa8ac2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::MaintenanceMasterKey
 --- !u!1001 &557004521067190760
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -28750,6 +28846,17 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 2501134751104839011, guid: 2ed1de8aeb18986448d107e3d14946a9, type: 3}
   m_PrefabInstance: {fileID: 4865962416014396829}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &4865962416014396831 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 5094994517839160173, guid: 2ed1de8aeb18986448d107e3d14946a9, type: 3}
+  m_PrefabInstance: {fileID: 4865962416014396829}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a907ac85b490e084d869293631108820, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Clue
 --- !u!1001 &5277092857887723729
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -28758,6 +28865,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 769302462}
     m_Modifications:
+    - target: {fileID: 3541263004554423241, guid: ea62f2587962b7947b22aa058a786d04, type: 3}
+      propertyPath: m_Enabled
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 4588974977808671002, guid: ea62f2587962b7947b22aa058a786d04, type: 3}
       propertyPath: m_TextStyleHashCode
       value: -1183493901
@@ -28841,6 +28952,17 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 8392842227823438671, guid: ea62f2587962b7947b22aa058a786d04, type: 3}
   m_PrefabInstance: {fileID: 5277092857887723729}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &5277092857887723731 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 3596834750438705348, guid: ea62f2587962b7947b22aa058a786d04, type: 3}
+  m_PrefabInstance: {fileID: 5277092857887723729}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a907ac85b490e084d869293631108820, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Clue
 --- !u!1001 &6540428225878729675
 PrefabInstance:
   m_ObjectHideFlags: 0

@@ -11,11 +11,12 @@ public class MaintenanceMasterKey : Interactable
 
     public override void Interact(PlayerInteract player)
     {
-        if (PlayerInteract.hasMaintenanceKey || !ClueReader.Show("Maintenance Master Key", message)) return;
+        if (!CanInteract || PlayerInteract.hasMaintenanceKey || !ClueReader.Show("Maintenance Master Key", message)) return;
 
         PlayerInteract.hasMaintenanceKey = true;
         GameAudio.KeyPickup();
         PlayerInteract.cluesFound++;
+        CompletePickup();
         Destroy(gameObject);
     }
 }

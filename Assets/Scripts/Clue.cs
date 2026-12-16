@@ -12,7 +12,7 @@ public class Clue : Interactable
 
     public override void Interact(PlayerInteract player)
     {
-        if (!ClueReader.Show(title, message)) return;
+        if (!CanInteract || !ClueReader.Show(title, message)) return;
         GameAudio.PaperRustle();
 
         if (codePosition >= 0 && codePosition < PlayerInteract.code.Length)
@@ -21,6 +21,7 @@ public class Clue : Interactable
             Debug.LogWarning(name + " has a codePosition outside 0 to " + (PlayerInteract.code.Length - 1));
 
         PlayerInteract.cluesFound++;
+        CompletePickup();
         Destroy(gameObject);
     }
 }
