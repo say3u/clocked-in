@@ -1015,14 +1015,15 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 88afa46c5b0da7644a46acdf94fa8ac2, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MaintenanceMasterKey
-  message: 'Tag: MAINTENANCE MASTER
+  message: '<b>KEY TYPE</b>
 
-    Access: Manager''s office
+    Maintenance master
 
 
-    [Attached note]
+    <b>AUTHORIZED ACCESS</b>
 
-    If the office is locked, use this key.
+    Manager''s office'
+  annotation: 'If the office is locked, use this key.
 
 
     The Night Program files and lab access instructions are kept with the manager''s participant records.'

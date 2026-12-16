@@ -12,6 +12,7 @@ public class ClueReader : MonoBehaviour
     [SerializeField] TMP_Text titleLabel;
     [SerializeField] TMP_Text bodyLabel;
     [SerializeField] Button closeButton;
+    [SerializeField] DocumentPresentation presentation;
 
     static ClueReader instance;
     public static bool IsReading => instance != null && instance.reading;
@@ -40,7 +41,7 @@ public class ClueReader : MonoBehaviour
         closeButton.onClick.AddListener(Close);
     }
 
-    public static bool Show(string title, string body)
+    public static bool Show(string title, string body, DocumentStyle style = DocumentStyle.Plain, string annotation = "")
     {
         if (instance == null)
         {
@@ -51,11 +52,31 @@ public class ClueReader : MonoBehaviour
         if (IsReading || PauseMenu.IsPaused || GameOverScreen.IsShown ||
             ElevatorExit.Escaped || Time.timeScale <= 0f) return false;
 
-        instance.Open(title, body);
+        instance.Open(title, body, style, annotation);
         return true;
     }
 
-    void Open(string title, string body)
+    // Switching an archived document keeps the original pause/cursor snapshot intact.
+    public static bool ShowStored(string title, string body, DocumentStyle style = DocumentStyle.Plain, string annotation = "")
+    {
+        if (instance == null || PauseMenu.IsPaused || CodeLock.IsOpen || CaughtJumpscare.IsPlaying ||
+            GameOverScreen.IsShown || ElevatorExit.IsDeparting || ElevatorExit.Escaped) return false;
+        if (!IsReading) return Show(title, body, style, annotation);
+
+        instance.SetDocument(title, body, style, annotation);
+        instance.openedFrame = Time.frameCount;
+        return true;
+    }
+
+    void SetDocument(string title, string body, DocumentStyle style, string annotation)
+    {
+        titleLabel.text = title;
+        bodyLabel.text = body;
+        if (presentation != null) presentation.Apply(style, title, body, annotation);
+        else if (!string.IsNullOrEmpty(annotation)) bodyLabel.text += "\n\n" + annotation;
+    }
+
+    void Open(string title, string body, DocumentStyle style, string annotation)
     {
         previousTimeScale = Time.timeScale;
         previousAudioPause = AudioListener.pause;
@@ -66,8 +87,7 @@ public class ClueReader : MonoBehaviour
 
         reading = true;
         openedFrame = Time.frameCount;
-        titleLabel.text = title;
-        bodyLabel.text = body;
+        SetDocument(title, body, style, annotation);
 
         disabledForReading.Clear();
         DisableForReading(FindFirstObjectByType<PlayerMovement>());

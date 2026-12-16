@@ -62,7 +62,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: -6393009315166646668, guid: f688f570cf4e747b7b57aa7ac39c8bab, type: 2}
+  - {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -114,8 +114,8 @@ MonoBehaviour:
 
     ACCESS: I  <color=#756B60><s>II</s></color>'
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: f688f570cf4e747b7b57aa7ac39c8bab, type: 2}
-  m_sharedMaterial: {fileID: -6393009315166646668, guid: f688f570cf4e747b7b57aa7ac39c8bab, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -1045,7 +1045,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: -6393009315166646668, guid: f688f570cf4e747b7b57aa7ac39c8bab, type: 2}
+  - {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -1091,8 +1091,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: PROPERTY OF THE COMPANY
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: f688f570cf4e747b7b57aa7ac39c8bab, type: 2}
-  m_sharedMaterial: {fileID: -6393009315166646668, guid: f688f570cf4e747b7b57aa7ac39c8bab, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -1496,7 +1496,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: -6393009315166646668, guid: f688f570cf4e747b7b57aa7ac39c8bab, type: 2}
+  - {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -1542,8 +1542,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: EMPLOYEE ACCESS
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: f688f570cf4e747b7b57aa7ac39c8bab, type: 2}
-  m_sharedMaterial: {fileID: -6393009315166646668, guid: f688f570cf4e747b7b57aa7ac39c8bab, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -1765,21 +1765,26 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Clue
   title: Employee ID Badge
-  message: 'Name: [scratched out]
+  message: '<b>NAME</b>
 
-    Department: Productivity Research
-
-    Access: I   <color=#756B60><s>II</s></color>
+    [scratched out]
 
 
-    [Written on the back]
+    <b>DEPARTMENT</b>
 
-    They said the program would help me finish my work. Now I can''t remember the last time I went home.
+    Productivity Research
+
+
+    <b>ACCESS CLEARANCE</b>
+
+    <size=30>I  <color=#827E78><s>II</s></color></size>'
+  codePosition: 2
+  digit: 1
+  documentStyle: 3
+  annotation: 'They said the program would help me finish my work. Now I can''t remember the last time I went home.
 
 
     Third override digit: use the clearance that remains.
 
 
     They printed my enrollment email. Check the maintenance folder on the rack in the server room.'
-  codePosition: 2
-  digit: 1
