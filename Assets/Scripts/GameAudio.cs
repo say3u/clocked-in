@@ -19,6 +19,7 @@ public class GameAudio : MonoBehaviour
     public AudioClip paperRustle;
     public AudioClip flashlightClick;
     public AudioClip powerOff;
+    public AudioClip doorOpen;
 
     [Header("Ambience")]
     public AudioClip buildingHum;          // fades out when the power cuts
@@ -167,6 +168,18 @@ public class GameAudio : MonoBehaviour
     public static void FlashlightClick() => Play(instance ? instance.flashlightClick : null, 1f, 0.05f);
     public static void CaughtRoar() => Play(instance ? (instance.jumpscareSting ? instance.jumpscareSting : instance.monsterRoar) : null, 1f);
     public static void ElevatorDing() => Play(instance ? instance.elevatorDing : null, 0.9f);
+
+    public static void DoorOpen(Vector3 position)
+    {
+        if (instance == null || instance.doorOpen == null) return;
+        var sound = new GameObject("Door Opening Sound");
+        sound.transform.position = position;
+        var source = instance.Make3D(sound, false, 1.5f, 14f);
+        source.clip = instance.doorOpen;
+        source.volume = .75f;
+        source.Play();
+        Destroy(sound, source.clip.length + .1f);
+    }
 
     public static void KeyPickup()
     {

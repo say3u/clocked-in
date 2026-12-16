@@ -30,6 +30,7 @@ public class HingedDoor : MonoBehaviour
     IEnumerator SwingOpen()
     {
         IsOpening = true;
+        GameAudio.DoorOpen(transform.position);
         Quaternion target = Quaternion.AngleAxis(openAngle, hingeAxis) * closedRotation;
         float duration = Mathf.Max(.1f, openingSeconds);
         for (float elapsed = 0; elapsed < duration; elapsed += Time.deltaTime)

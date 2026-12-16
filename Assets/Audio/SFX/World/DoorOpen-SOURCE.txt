@@ -1,0 +1,9 @@
+DoorOpen.ogg
+Original filename: Audio/doorOpen_1.ogg
+Creator: Kenney (www.kenney.nl)
+Pack: RPG Audio
+License: Creative Commons CC0 1.0 Universal
+License URL: https://creativecommons.org/publicdomain/zero/1.0/
+Original pack: https://kenney.nl/assets/rpg-audio
+Downloaded directly from Kenney's RPG Audio pack via its download link.
+The recording is unmodified.

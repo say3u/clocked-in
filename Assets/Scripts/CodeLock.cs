@@ -74,7 +74,6 @@ public class CodeLock : Interactable
     {
         if (typed == correctCode)
         {
-            GameAudio.KeypadCorrect();
             Close();
             if (door != null)
             {
