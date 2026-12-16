@@ -3,8 +3,8 @@ using UnityEngine.InputSystem;
 
 public class PlayerMovement : MonoBehaviour
 {
-    public float speed = 2.5f;
-    public float sprintSpeed = 5f;
+    public float speed = 2f;
+    public float sprintSpeed = 4.5f;
     public float mouseSensitivity = 0.1f;
     public Transform cam;
 
@@ -13,7 +13,7 @@ public class PlayerMovement : MonoBehaviour
     public float staminaRegen = 1f;    // how fast it refills
 
     [Header("Crouch")]
-    public float crouchSpeed = 1.5f;
+    public float crouchSpeed = 1.2f;
     public float crouchHeight = 1.2f;
     public float crouchTransitionSpeed = 8f;
 

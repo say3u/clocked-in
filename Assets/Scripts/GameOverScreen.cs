@@ -74,6 +74,7 @@ public class GameOverScreen : MonoBehaviour
 
     public void Retry()
     {
+        IntroCutscene.SkipNext = true;   // don't replay the intro every time you die
         Time.timeScale = 1f;
         Cursor.lockState = CursorLockMode.Locked;
         Cursor.visible = false;

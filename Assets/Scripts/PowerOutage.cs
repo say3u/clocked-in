@@ -30,8 +30,15 @@ public class PowerOutage : MonoBehaviour
         originalReflection = RenderSettings.reflectionIntensity;
         originalAmbient = RenderSettings.ambientLight;
 
-        // Wait before flickering begins
-        yield return new WaitForSeconds(outageDelay);
+        // Wait before flickering begins (the intro cutscene decides when, if it's in the scene)
+        if (FindAnyObjectByType<IntroCutscene>() != null)
+            yield return new WaitUntil(() => IntroCutscene.PowerCutRequested);
+        else
+            yield return new WaitForSeconds(outageDelay);
+
+        // the HUD clock hits 12:00 the moment the lights start to go
+        var clock = FindAnyObjectByType<GameClock>();
+        if (clock != null) clock.TriggerMidnight();
 
         float elapsed = 0f;
 
@@ -58,6 +65,7 @@ public class PowerOutage : MonoBehaviour
         // Complete blackout
         SetLighting(0f);
         GameAudio.PowerOff();
+        MonsterFollow.Appear();   // it wasn't there before
 
         Debug.Log("Power outage started");
 
