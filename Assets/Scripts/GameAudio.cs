@@ -24,12 +24,12 @@ public class GameAudio : MonoBehaviour
     public AudioClip buildingHum;          // fades out when the power cuts
     [Range(0f, 1f)] public float humVolume = 0.35f;
     public AudioClip outsideDrone;         // gets louder after the power cuts
-    [Range(0f, 1f)] public float droneVolumeBefore = 0.15f;
-    [Range(0f, 1f)] public float droneVolumeAfter = 0.45f;
+    [Range(0f, 1f)] public float droneVolumeBefore = 0.08f;
+    [Range(0f, 1f)] public float droneVolumeAfter = 0.28f;
 
     [Header("Emergency lights")]
     public AudioClip emergencyBuzz;
-    [Range(0f, 1f)] public float buzzVolume = 0.35f;
+    [Range(0f, 1f)] public float buzzVolume = 0.2f;
     public string emergencyLightPrefix = "Emergency";
 
     [Header("Monster")]
@@ -144,8 +144,8 @@ public class GameAudio : MonoBehaviour
     public static void KeypadBeep() => Play(instance ? instance.keypadBeep : null, 0.6f, 0.04f);
     public static void KeypadWrong() => Play(instance ? instance.keypadWrong : null, 0.8f);
     public static void KeypadCorrect() => Play(instance ? instance.keypadCorrect : null, 0.8f);
-    public static void PaperRustle() => Play(instance ? instance.paperRustle : null, 0.8f, 0.05f);
-    public static void FlashlightClick() => Play(instance ? instance.flashlightClick : null, 0.6f, 0.05f);
+    public static void PaperRustle() => Play(instance ? instance.paperRustle : null, 1f, 0.05f);
+    public static void FlashlightClick() => Play(instance ? instance.flashlightClick : null, 1f, 0.05f);
     public static void ElevatorDing() => Play(instance ? instance.elevatorDing : null, 0.9f);
 
     public static void KeyPickup()

@@ -24341,10 +24341,10 @@ MonoBehaviour:
   buildingHum: {fileID: 8300000, guid: 8cd0fb1d8f0e791428bc6d571a1fc8db, type: 3}
   humVolume: 0.35
   outsideDrone: {fileID: 8300000, guid: fa629a1e0e18b25469866b4b6f7ae6f7, type: 3}
-  droneVolumeBefore: 0.15
-  droneVolumeAfter: 0.45
+  droneVolumeBefore: 0.08
+  droneVolumeAfter: 0.28
   emergencyBuzz: {fileID: 8300000, guid: 992822a9b07843441a40a22ade013ad2, type: 3}
-  buzzVolume: 0.35
+  buzzVolume: 0.2
   emergencyLightPrefix: Emergency
   monsterSteps: {fileID: 8300000, guid: 517dd67112c5c074caef3f86d3994a3d, type: 3}
   stepsVolume: 0.9
