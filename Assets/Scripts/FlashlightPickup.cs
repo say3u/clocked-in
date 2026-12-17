@@ -102,7 +102,7 @@ public class FlashlightPickup : Interactable
     public override void Interact(PlayerInteract player)
     {
         HasFlashlight = true;
-        GameAudio.KeyPickup();
+        GameAudio.ItemPickup();
         Destroy(gameObject);
     }
 }

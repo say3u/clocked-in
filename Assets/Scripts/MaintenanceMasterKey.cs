@@ -15,7 +15,7 @@ public class MaintenanceMasterKey : Interactable
         NotesHotbar.Remember("Maintenance Master Key", message, DocumentStyle.MaintenanceTag, annotation);
 
         PlayerInteract.hasMaintenanceKey = true;
-        GameAudio.KeyPickup();
+        GameAudio.ItemPickup();
         PlayerInteract.cluesFound++;
         CompletePickup();
         Destroy(gameObject);

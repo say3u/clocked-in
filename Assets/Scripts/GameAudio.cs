@@ -56,6 +56,11 @@ public class GameAudio : MonoBehaviour
     public float spottedRoarCooldown = 12f;
     public float monsterHearingDistance = 22f;
 
+    [Header("3D sound")]
+    [Range(0f, 1f)] public float throughWallVolume = 0.45f;   // monster sounds through a wall are quieter...
+    public float throughWallMuffle = 900f;                     // ...and muffled (low-pass cutoff in Hz)
+    public float behindYouMuffle = 7000f;                      // slightly duller when it's behind you, so front and back sound different
+
     static GameAudio instance;
 
     // two footsteps per loop of its walk or run animation, so the sound lands with its feet at any speed
@@ -141,11 +146,12 @@ public class GameAudio : MonoBehaviour
         {
             monsterAgent = monster.GetComponent<NavMeshAgent>();
             monsterAI = monster;
-            steps = Make3D(monster.gameObject, true, 2f, monsterHearingDistance);
+            // each monster sound on its own child so it can be muffled through walls
+            steps = Make3D(MonsterVoice(monster, "Steps Loop", 0.2f), true, 2f, monsterHearingDistance);
             steps.clip = monsterSteps; steps.volume = 0f;
             if (monsterSteps && playMonsterSteps) steps.Play();
-            growl = Make3D(monster.gameObject, false, 2f, monsterHearingDistance);
-            stepOne = Make3D(monster.gameObject, false, 2f, monsterHearingDistance);
+            growl = Make3D(MonsterVoice(monster, "Growl", 1.6f), false, 2f, monsterHearingDistance);
+            stepOne = Make3D(MonsterVoice(monster, "Footsteps", 0.1f), false, 2f, monsterHearingDistance);
         }
         growlTimer = Random.Range(growlEvery.x, growlEvery.y);
     }
@@ -168,6 +174,7 @@ public class GameAudio : MonoBehaviour
         }
 
         MonsterStride();
+        UpdateMonsterOcclusion();
 
         // it roars when it spots you; no idle growls while it's chasing
         bool chasing = monsterAI != null && monsterAI.isActiveAndEnabled && monsterAI.IsChasing;
@@ -202,11 +209,83 @@ public class GameAudio : MonoBehaviour
 
     AudioSource Make3D(GameObject on, bool loop, float minDist, float maxDist)
     {
-        var s = on.AddComponent<AudioSource>();
+        var s = on.GetComponent<AudioSource>();
+        if (s == null) s = on.AddComponent<AudioSource>();
         s.outputAudioMixerGroup = output; s.loop = loop; s.playOnAwake = false;
-        s.spatialBlend = 1f; s.rolloffMode = AudioRolloffMode.Linear; s.minDistance = minDist; s.maxDistance = maxDist;
+        s.spatialBlend = 1f; s.minDistance = minDist; s.maxDistance = maxDist;
         s.dopplerLevel = 0f;
+        s.rolloffMode = AudioRolloffMode.Custom;
+        s.SetCustomCurve(AudioSourceCurveType.CustomRolloff, Falloff(minDist / maxDist));
         return s;
+    }
+
+    // like real sound: full volume up close, drops quickly at first then slowly,
+    // and eases to silence at max distance instead of cutting off
+    static AnimationCurve Falloff(float near)
+    {
+        near = Mathf.Clamp(near, 0.01f, 0.5f);
+        var keys = new Keyframe[13];
+        for (int i = 0; i < keys.Length; i++)
+        {
+            float x = Mathf.Lerp(near, 1f, i / (keys.Length - 1f));
+            float gain = near / x;                                       // inverse distance
+            float edge = Mathf.InverseLerp(1f, 0.7f, x);                 // fade the last 30% to zero
+            keys[i] = new Keyframe(x, gain * Mathf.SmoothStep(0f, 1f, edge));
+        }
+        var curve = new AnimationCurve(keys);
+        curve.AddKey(0f, 1f);
+        for (int i = 0; i < curve.length; i++) curve.SmoothTangents(i, 0f);
+        return curve;
+    }
+
+    struct Voice { public AudioSource source; public AudioLowPassFilter filter; }
+    readonly List<Voice> monsterVoices = new List<Voice>();
+    float wallAmount, behindAmount;
+    Transform listener;
+
+    GameObject MonsterVoice(MonsterFollow monster, string name, float height)
+    {
+        var go = new GameObject("Monster " + name + " Audio");
+        go.transform.SetParent(monster.transform, false);
+        go.transform.position = monster.transform.position + Vector3.up * height;
+        go.AddComponent<AudioSource>();   // the filter needs a source on the same object
+        var filter = go.AddComponent<AudioLowPassFilter>();
+        filter.cutoffFrequency = 22000f;
+        monsterVoicesPending.Add(filter);
+        return go;
+    }
+    readonly List<AudioLowPassFilter> monsterVoicesPending = new List<AudioLowPassFilter>();
+
+    // muffles the monster when a wall is between you, and a little when it's behind you
+    void UpdateMonsterOcclusion()
+    {
+        if (monsterAI == null) return;
+        if (monsterVoices.Count == 0)
+            foreach (var f in monsterVoicesPending)
+                monsterVoices.Add(new Voice { filter = f, source = f.GetComponent<AudioSource>() });
+        if (listener == null)
+        {
+            var l = FindAnyObjectByType<AudioListener>();
+            if (l == null) return;
+            listener = l.transform;
+        }
+
+        Vector3 ear = listener.position;
+        bool wall = MonsterFollow.HasAppeared && MonsterCloseness.IsBehindWall(ear, monsterAI);
+        Vector3 to = monsterAI.transform.position - ear; to.y = 0f;
+        float behind = to.sqrMagnitude > 0.01f ? Mathf.Clamp01(-Vector3.Dot(listener.forward, to.normalized)) : 0f;
+
+        wallAmount = Mathf.MoveTowards(wallAmount, wall ? 1f : 0f, Time.unscaledDeltaTime * 3f);
+        behindAmount = Mathf.MoveTowards(behindAmount, behind, Time.unscaledDeltaTime * 3f);
+
+        float cutoff = Mathf.Lerp(22000f, behindYouMuffle, behindAmount);
+        cutoff = Mathf.Lerp(cutoff, throughWallMuffle, wallAmount);
+        float volume = Mathf.Lerp(1f, throughWallVolume, wallAmount);
+        foreach (var v in monsterVoices)
+        {
+            if (v.filter != null) v.filter.cutoffFrequency = cutoff;
+            if (v.source != null && v.source != steps) v.source.volume = volume;
+        }
     }
 
     static void Play(AudioClip clip, float volume = 1f, float pitchJitter = 0f)
@@ -236,6 +315,8 @@ public class GameAudio : MonoBehaviour
         source.Play();
         Destroy(sound, source.clip.length + .1f);
     }
+
+    public static void ItemPickup() => Play(instance ? instance.keyPickup : null, 0.9f);   // just the pickup sound, no roar
 
     public static void KeyPickup()
     {

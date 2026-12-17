@@ -21,7 +21,8 @@ public class MonsterFollow : MonoBehaviour
     [Header("Appears when the power cuts at midnight")]
     public bool waitForMidnight = true;
     public float appearDelay = 12f;        // seconds after the blackout before it shows up
-    public float spawnMinDistance = 10f;   // appears at least this far from you, somewhere you can't see
+    public float spawnMinDistance = 14f;   // appears at least this far from you, somewhere you can't see
+    public float spawnPreferredDistance = 22f;   // and ideally about this far, out in the building, so you hear it coming
     public static bool HasAppeared { get; private set; }
     private bool hidden;
     private Vector3 placedAt;
@@ -134,10 +135,10 @@ public class MonsterFollow : MonoBehaviour
     void AppearOutOfSight()
     {
         Vector3 spot = placedAt;   // where it was placed in the scene, as a fallback
-        float best = -1f;
+        float best = float.NegativeInfinity;
         var map = NavMesh.CalculateTriangulation();
         Vector3 eye = player.position + Vector3.up * 1.6f;
-        for (int i = 0; i < 60 && map.vertices.Length > 0; i++)
+        for (int i = 0; i < 120 && map.vertices.Length > 0; i++)
         {
             Vector3 p = map.vertices[Random.Range(0, map.vertices.Length)];
             if (!NavMesh.SamplePosition(p, out var hit, 1f, NavMesh.AllAreas)) continue;
@@ -148,9 +149,9 @@ public class MonsterFollow : MonoBehaviour
             var path = new NavMeshPath();
             if (!NavMesh.CalculatePath(p, player.position, NavMesh.AllAreas, path) || path.status != NavMeshPathStatus.PathComplete) continue;
 
-            // prefer behind you, then closer (so it finds you sooner)
-            float score = -Vector3.Dot(player.forward, toSpot.normalized) * 10f - toSpot.magnitude * 0.3f;
-            if (score > best || best < 0f) { best = score; spot = p; }
+            // prefer about spawnPreferredDistance away, and a bit more behind you than in front
+            float score = -Mathf.Abs(toSpot.magnitude - spawnPreferredDistance) - Vector3.Dot(player.forward, toSpot.normalized) * 3f;
+            if (score > best) { best = score; spot = p; }
         }
 
         transform.position = spot;
