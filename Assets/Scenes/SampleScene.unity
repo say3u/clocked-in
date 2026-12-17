@@ -5247,7 +5247,7 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
-  - {fileID: 552482378}
+  - {fileID: 903113128}
   m_Father: {fileID: 1254459022}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &330585547
@@ -11161,7 +11161,6 @@ GameObject:
   - component: {fileID: 552482380}
   - component: {fileID: 552482379}
   - component: {fileID: 552482381}
-  - component: {fileID: 552482382}
   m_Layer: 0
   m_Name: Spot Light
   m_TagString: Untagged
@@ -11177,12 +11176,12 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 552482377}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0.05211453, y: -0.19896102, z: 0.5520228}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 330585546}
+  m_Father: {fileID: 903113128}
   m_LocalEulerAnglesHint: {x: 90, y: 0, z: 0}
 --- !u!114 &552482379
 MonoBehaviour:
@@ -11294,24 +11293,13 @@ MonoBehaviour:
   beamColor: {r: 0.86, g: 0.9, b: 1, a: 1}
   softShadows: 1
   beamPattern: 1
-  bounceIntensity: 0.25
-  bounceRange: 6
---- !u!114 &552482382
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 552482377}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 8de63dae4885e634497c5263063cd6dd, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::FlashlightSway
-  followSpeed: 12
-  maxLag: 8
-  walkWobble: 1.2
-  wobbleSpeed: 7
+  bounceIntensity: 0.1
+  bounceRange: 2
+  bounceOffset: {x: 0.22, y: 0.18, z: -0.28}
+  bounceCullingMask:
+    serializedVersion: 2
+    m_Bits: 128
+  bounceRenderingLayerMask: 2
 --- !u!64 &560228042
 MeshCollider:
   m_ObjectHideFlags: 0
@@ -14565,6 +14553,72 @@ MeshCollider:
   m_Convex: 0
   m_CookingOptions: 30
   m_Mesh: {fileID: 3960024040604178186, guid: 2f5f69b42ad9b714a9dd9c3f0e7bda6f, type: 3}
+--- !u!1001 &815982843
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 903113128}
+    m_Modifications:
+    - target: {fileID: 1248777263058104435, guid: 597d06a4e5487e34e9044118ce2a5f3b, type: 3}
+      propertyPath: m_Name
+      value: FirstPersonFlashlight
+      objectReference: {fileID: 0}
+    - target: {fileID: 1752732454978155952, guid: 597d06a4e5487e34e9044118ce2a5f3b, type: 3}
+      propertyPath: flashlight
+      value: 
+      objectReference: {fileID: 552482381}
+    - target: {fileID: 9079922462095909858, guid: 597d06a4e5487e34e9044118ce2a5f3b, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 9079922462095909858, guid: 597d06a4e5487e34e9044118ce2a5f3b, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 9079922462095909858, guid: 597d06a4e5487e34e9044118ce2a5f3b, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 9079922462095909858, guid: 597d06a4e5487e34e9044118ce2a5f3b, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 9079922462095909858, guid: 597d06a4e5487e34e9044118ce2a5f3b, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 9079922462095909858, guid: 597d06a4e5487e34e9044118ce2a5f3b, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 9079922462095909858, guid: 597d06a4e5487e34e9044118ce2a5f3b, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 9079922462095909858, guid: 597d06a4e5487e34e9044118ce2a5f3b, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 9079922462095909858, guid: 597d06a4e5487e34e9044118ce2a5f3b, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 9079922462095909858, guid: 597d06a4e5487e34e9044118ce2a5f3b, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 597d06a4e5487e34e9044118ce2a5f3b, type: 3}
+--- !u!4 &815982844 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 9079922462095909858, guid: 597d06a4e5487e34e9044118ce2a5f3b, type: 3}
+  m_PrefabInstance: {fileID: 815982843}
+  m_PrefabAsset: {fileID: 0}
 --- !u!64 &818514248
 MeshCollider:
   m_ObjectHideFlags: 0
@@ -16419,6 +16473,56 @@ MeshCollider:
   m_Convex: 0
   m_CookingOptions: 30
   m_Mesh: {fileID: -6340548098600664467, guid: 2f5f69b42ad9b714a9dd9c3f0e7bda6f, type: 3}
+--- !u!1 &903113127
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 903113128}
+  - component: {fileID: 903113129}
+  m_Layer: 0
+  m_Name: Flashlight Rig
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &903113128
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 903113127}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 552482378}
+  - {fileID: 815982844}
+  m_Father: {fileID: 330585546}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &903113129
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 903113127}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8de63dae4885e634497c5263063cd6dd, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::FlashlightSway
+  followSpeed: 12
+  maxLag: 8
+  walkWobble: 1.2
+  wobbleSpeed: 7
 --- !u!1 &904100001
 GameObject:
   m_ObjectHideFlags: 0
@@ -30074,6 +30178,7 @@ MonoBehaviour:
   crouchBack: 0.6
   hideHead: 1
   headBone: mixamorig:Head
+  hideRightArm: 1
 --- !u!1 &1859598185
 GameObject:
   m_ObjectHideFlags: 0

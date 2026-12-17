@@ -25,10 +25,12 @@ public class PlayerBody : MonoBehaviour
 
     public bool hideHead = true;
     public string headBone = "mixamorig:Head";
+    public bool hideRightArm;   // the separate first-person hand holds the flashlight
 
     CharacterController controller;
     PlayerMovement movement;
     Transform head;
+    Transform rightArm;
     float smoothSpeed;
     float standHeight;
     bool paused;
@@ -43,6 +45,7 @@ public class PlayerBody : MonoBehaviour
         standHeight = controller.height;
         if (animator == null) animator = GetComponentInChildren<Animator>();
         head = FindChild(animator.transform, headBone);
+        rightArm = FindChild(animator.transform, "mixamorig:RightArm");
         foreach (var r in GetComponentsInChildren<Renderer>())
         {
             r.shadowCastingMode = ShadowCastingMode.Off;
@@ -101,6 +104,7 @@ public class PlayerBody : MonoBehaviour
     {
         // after the animation has posed the body
         if (hideHead && head != null) head.localScale = Vector3.one * 0.001f;
+        if (hideRightArm && rightArm != null) rightArm.localScale = Vector3.one * 0.001f;
     }
 
     static Transform FindChild(Transform root, string name)

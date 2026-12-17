@@ -1,8 +1,7 @@
 using UnityEngine;
 
-// Put on the Spot Light (child of Main Camera). The light trails a little behind
-// where you look and wobbles while you walk, like it's held in a hand.
-// Put a hand/flashlight model inside the Spot Light and it sways along with it.
+// Put on the flashlight rig under Main Camera. The model trails a little behind
+// where you look and wobbles while you walk. The beam follows the model's lens.
 public class FlashlightSway : MonoBehaviour
 {
     public float followSpeed = 12f;   // lower = more lag behind the camera

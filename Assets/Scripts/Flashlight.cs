@@ -1,7 +1,9 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.Rendering.Universal;
 
 // Put on the Spot Light. F turns it on and off.
+[DefaultExecutionOrder(100)]
 public class Flashlight : MonoBehaviour
 {
     [Header("Look")]
@@ -13,11 +15,17 @@ public class Flashlight : MonoBehaviour
     [Header("Bounce light (dim glow around you so outside the beam isn't pitch black)")]
     public float bounceIntensity = 0.25f;   // 0 turns it off
     public float bounceRange = 6f;
+    public Vector3 bounceOffset = Vector3.zero;
+    public LayerMask bounceCullingMask = ~0;
+    public uint bounceRenderingLayerMask = 1;
 
     Light flashlight;
     Light bounce;
+    Transform beamOrigin;
 
     public bool IsOn => flashlight != null && flashlight.enabled;   // the monster spots you farther away when it's on
+
+    public void SetBeamOrigin(Transform origin) => beamOrigin = origin;
 
     void Start()
     {
@@ -38,12 +46,15 @@ public class Flashlight : MonoBehaviour
         {
             var go = new GameObject("Flashlight Bounce");
             go.transform.SetParent(transform, false);
+            go.transform.localPosition = bounceOffset;
             bounce = go.AddComponent<Light>();
             bounce.type = LightType.Point;
             bounce.color = beamColor;
             bounce.intensity = bounceIntensity;
             bounce.range = bounceRange;
             bounce.shadows = LightShadows.None;
+            bounce.cullingMask = bounceCullingMask;
+            bounce.GetUniversalAdditionalLightData().renderingLayers = bounceRenderingLayerMask;
             bounce.enabled = flashlight.enabled;
         }
     }
@@ -57,6 +68,13 @@ public class Flashlight : MonoBehaviour
         }
 
         if (bounce != null) bounce.enabled = flashlight.enabled;
+    }
+
+    void LateUpdate()
+    {
+        // The visual rig sways independently; emit from its lens after it has moved.
+        if (beamOrigin != null)
+            transform.SetPositionAndRotation(beamOrigin.position, beamOrigin.rotation);
     }
 
     // Makes a round light pattern like a real flashlight reflector:
