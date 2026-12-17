@@ -36878,6 +36878,55 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 2723912328109004537, guid: 85a86e585aa9b3544899b8a5012b0d4f, type: 3}
   m_PrefabInstance: {fileID: 9121517691385071371}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &904600001
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 904600002}
+  - component: {fileID: 904600003}
+  m_Layer: 0
+  m_Name: Menu Click Sounds
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &904600002
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 904600001}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &904600003
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 904600001}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6a6baf9416cc4bfa8a4540c50426acc4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::MenuClickSounds
+  click: {fileID: 8300000, guid: 183006d4b9384016a74bbfaffff15fee, type: 3}
+  hover: {fileID: 8300000, guid: 266f64b944004e11933d6a42aa6c58f4, type: 3}
+  output: {fileID: -1481211243460990815, guid: 8a18506d8f955449faccaea9e5f902df, type: 2}
+  clickVolume: 0.6
+  hoverVolume: 0.25
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
@@ -36893,3 +36942,4 @@ SceneRoots:
   - {fileID: 904300002}
   - {fileID: 904400002}
   - {fileID: 904500002}
+  - {fileID: 904600002}
