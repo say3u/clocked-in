@@ -49,6 +49,16 @@ public class HintDialogue : MonoBehaviour
             yield return new WaitForSeconds(0.6f);
         }
 
+        var clueSequence = FindAnyObjectByType<ClueSequence>();
+        if (clueSequence != null && clueSequence.CurrentIndex == 0)
+        {
+            var deskNote = FindAnyObjectByType<DeskClipboardNote>();
+            if (deskNote != null)
+                Message(deskNote.HasBeenRead
+                    ? "Maybe I should check that note in the break room."
+                    : "There's a note on my clipboard.", 6f);
+        }
+
         if (flashlight == null || !flashlight.IsOn)
         {
             Say("", Key("F") + "Flashlight", 30f, "dark");

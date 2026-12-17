@@ -37,7 +37,10 @@ public class MaintenanceLockedDoor : Interactable
 
         if (!PlayerInteract.hasMaintenanceKey)
         {
-            player.ShowMessage("Locked. The maintenance master key is in storage.");
+            bool reachedStorage = FindAnyObjectByType<ClueSequence>()?.CurrentPickup is MaintenanceMasterKey;
+            player.ShowMessage(reachedStorage
+                ? "Locked. The maintenance master key is in storage."
+                : "Locked. I'll need a key to open this.");
             return;
         }
 
