@@ -61,6 +61,14 @@ public class Flashlight : MonoBehaviour
 
     void Update()
     {
+        // no flashlight in your hand yet: it's on the desk (FlashlightPickup)
+        if (FlashlightPickup.Required && !FlashlightPickup.HasFlashlight)
+        {
+            flashlight.enabled = false;
+            if (bounce != null) bounce.enabled = false;
+            return;
+        }
+
         if (Keyboard.current.fKey.wasPressedThisFrame)
         {
             flashlight.enabled = !flashlight.enabled;

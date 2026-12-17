@@ -39,6 +39,7 @@ public class IntroCutscene : MonoBehaviour
 
     public static bool Active { get; private set; }
     public static bool PowerCutRequested { get; private set; }
+    public TMP_FontAsset font;   // subtitle and skip hint font (same as the hints)
     public static bool SkipNext;   // GameOverScreen sets this so Retry doesn't replay the intro
 
     static readonly string[] playerScripts = { "PlayerMovement", "HeadBob", "Flashlight", "PlayerInteract", "FlashlightSway", "CameraShake", "PlayerBody" };
@@ -351,11 +352,11 @@ public class IntroCutscene : MonoBehaviour
         fade.raycastTarget = false;
         Stretch(fade.rectTransform);
 
-        subtitle = Text("Subtitle", 40f, new Vector2(0.5f, 0f), new Vector2(0f, 150f));
+        subtitle = Text("Subtitle", 32f, new Vector2(0.5f, 0f), new Vector2(0f, 150f));
         subtitle.fontStyle = FontStyles.Italic;
-        skipHint = Text("Skip Hint", 24f, new Vector2(1f, 0f), new Vector2(-170f, 50f));
-        skipHint.text = "Space to skip";
-        skipHint.color = new Color(1f, 1f, 1f, 0.45f);
+        skipHint = Text("Skip Hint", 22f, new Vector2(1f, 0f), new Vector2(-170f, 50f));
+        skipHint.text = HintDialogue.Key("Space") + "Skip";
+        skipHint.color = new Color(1f, 1f, 1f, 0.6f);
     }
 
     RectTransform Bar(string name, float anchorY)
@@ -379,6 +380,7 @@ public class IntroCutscene : MonoBehaviour
         var go = new GameObject(name, typeof(RectTransform));
         go.transform.SetParent(overlay.transform, false);
         var text = go.AddComponent<TextMeshProUGUI>();
+        if (font != null) text.font = font;
         text.fontSize = size;
         text.alignment = TextAlignmentOptions.Center;
         text.raycastTarget = false;

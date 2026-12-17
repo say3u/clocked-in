@@ -41,6 +41,14 @@ public class HintDialogue : MonoBehaviour
         while (IntroCutscene.Active) yield return null;
         yield return new WaitForSeconds(0.8f);
 
+        if (FlashlightPickup.Required && !FlashlightPickup.HasFlashlight)
+        {
+            Say("", "Your flashlight is on the desk", 30f, "find");
+            while (!FlashlightPickup.HasFlashlight) yield return null;
+            Skip("find");
+            yield return new WaitForSeconds(0.6f);
+        }
+
         if (flashlight == null || !flashlight.IsOn)
         {
             Say("", Key("F") + "Flashlight", 30f, "dark");
@@ -82,7 +90,7 @@ public class HintDialogue : MonoBehaviour
     }
 
     // "F" -> a little key chip in front of the action
-    public static string Key(string key) => $"<color=#F2C46B><b>[{key}]</b></color>  ";
+    public static string Key(string key) => $"<color=#F2C46B>[{key}]</color>  ";
 
     // short message from an interaction, on its own line above the hints
     public static bool Message(string text, float seconds = 3f)
@@ -176,8 +184,8 @@ public class HintDialogue : MonoBehaviour
         group.interactable = false;
         group.blocksRaycasts = false;
 
-        thought = MakeText(go.transform, "Thought", 34f, 175f, new Color(0.92f, 0.92f, 0.9f), FontStyles.Normal);
-        keyHint = MakeText(go.transform, "Key Hint", 30f, 125f, new Color(0.9f, 0.9f, 0.88f), FontStyles.Normal);
+        thought = MakeText(go.transform, "Thought", 28f, 150f, new Color(0.92f, 0.92f, 0.9f), FontStyles.Normal);
+        keyHint = MakeText(go.transform, "Key Hint", 26f, 95f, new Color(0.9f, 0.9f, 0.88f), FontStyles.Normal);
 
         // messages get their own canvas group so they fade separately from the hints
         var msgGo = new GameObject("Message Canvas");
@@ -192,7 +200,7 @@ public class HintDialogue : MonoBehaviour
         messageGroup.alpha = 0f;
         messageGroup.interactable = false;
         messageGroup.blocksRaycasts = false;
-        message = MakeText(msgGo.transform, "Message", 32f, 240f, Color.white, FontStyles.Normal);
+        message = MakeText(msgGo.transform, "Message", 27f, 190f, Color.white, FontStyles.Normal);
     }
 
     TextMeshProUGUI MakeText(Transform parent, string name, float size, float y, Color color, FontStyles style)

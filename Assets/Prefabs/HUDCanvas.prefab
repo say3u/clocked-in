@@ -217,8 +217,8 @@ MonoBehaviour:
   group: {fileID: 3102945081317794661}
   fill: {fileID: 37828790617802015}
   fillImage: {fileID: 578556916863481873}
-  normalColor: {r: 0.85, g: 0.82, b: 0.72, a: 1}
-  tiredColor: {r: 0.55, g: 0.1, b: 0.1, a: 1}
+  normalColor: {r: 0.85, g: 0.84, b: 0.8, a: 0.85}
+  tiredColor: {r: 0.6, g: 0.12, b: 0.1, a: 0.9}
   hideDelay: 1
   fadeInSpeed: 8
   fadeOutSpeed: 1.5
@@ -680,8 +680,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: 'E: Examine'
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 1bb1a6fcaf8f6174db5620035aa01981, type: 2}
-  m_sharedMaterial: {fileID: -1510070948338611776, guid: 1bb1a6fcaf8f6174db5620035aa01981, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: dbd518f1a84f69040a7c7007b6845a50, type: 2}
+  m_sharedMaterial: {fileID: 6427906068124702759, guid: dbd518f1a84f69040a7c7007b6845a50, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -705,8 +705,8 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 30
-  m_fontSizeBase: 30
+  m_fontSize: 26
+  m_fontSizeBase: 26
   m_fontWeight: 400
   m_enableAutoSizing: 0
   m_fontSizeMin: 18

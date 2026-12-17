@@ -28,7 +28,8 @@ public class FirstPersonFlashlight : MonoBehaviour
     void LateUpdate()
     {
         bool visible = !IntroCutscene.Active && !ClueReader.IsReading &&
-            !CaughtJumpscare.IsPlaying && !GameOverScreen.IsShown && !ElevatorExit.Escaped;
+            !CaughtJumpscare.IsPlaying && !GameOverScreen.IsShown && !ElevatorExit.Escaped &&
+            (!FlashlightPickup.Required || FlashlightPickup.HasFlashlight);   // empty-handed until you grab it off the desk
         if (model.gameObject.activeSelf != visible) model.gameObject.SetActive(visible);
         if (!visible) return;
 
