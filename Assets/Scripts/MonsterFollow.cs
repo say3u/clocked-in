@@ -20,6 +20,7 @@ public class MonsterFollow : MonoBehaviour
     [Header("Gets faster with every clue you pick up")]
     [Header("Appears when the power cuts at midnight")]
     public bool waitForMidnight = true;
+    public float appearDelay = 12f;        // seconds after the blackout before it shows up
     public float spawnMinDistance = 10f;   // appears at least this far from you, somewhere you can't see
     public static bool HasAppeared { get; private set; }
     private bool hidden;
@@ -121,7 +122,13 @@ public class MonsterFollow : MonoBehaviour
     {
         var monster = FindAnyObjectByType<MonsterFollow>();
         if (monster == null || !monster.hidden) return;
-        monster.AppearOutOfSight();
+        monster.StartCoroutine(monster.AppearAfterDelay());
+    }
+
+    System.Collections.IEnumerator AppearAfterDelay()
+    {
+        yield return new WaitForSeconds(appearDelay);
+        if (hidden) AppearOutOfSight();
     }
 
     void AppearOutOfSight()
