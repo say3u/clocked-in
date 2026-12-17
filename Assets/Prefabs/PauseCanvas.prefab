@@ -3028,9 +3028,9 @@ MonoBehaviour:
 
     Look . . . . . . . . .  Mouse
 
-    Flashlight . . . .  [TODO]
+    Flashlight . . . . . .  F
 
-    Interact . . . . . .  [TODO]
+    Interact . . . . . . . .  E
 
     Sprint . . . . . . . . Shift
 
@@ -6676,9 +6676,9 @@ MonoBehaviour:
 
     Look . . . . . . . . .  Mouse
 
-    Flashlight . . . .  [TODO]
+    Flashlight . . . . . .  F
 
-    Interact . . . . . .  [TODO]
+    Interact . . . . . . . .  E
 
     Sprint . . . . . . . . Shift
 

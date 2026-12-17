@@ -31770,6 +31770,9 @@ MonoBehaviour:
   spottedRoarVolume: 0.9
   spottedRoarCooldown: 12
   monsterHearingDistance: 22
+  throughWallVolume: 0.45
+  throughWallMuffle: 900
+  behindYouMuffle: 7000
 --- !u!4 &1917219319
 Transform:
   m_ObjectHideFlags: 0
