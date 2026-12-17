@@ -458,6 +458,10 @@ MonoBehaviour:
     serializedVersion: 2
     m_Bits: 64
   wanderRadius: 10
+  waitForMidnight: 1
+  appearDelay: 20
+  spawnMinDistance: 14
+  spawnPreferredDistance: 22
 --- !u!1 &1377207881228277473
 GameObject:
   m_ObjectHideFlags: 0

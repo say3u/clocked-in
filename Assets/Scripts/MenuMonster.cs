@@ -10,9 +10,9 @@ public class MenuMonster : MonoBehaviour
     public Light flickerLight;
 
     [Header("Timing (seconds)")]
-    public float minWait = 7f;
-    public float maxWait = 15f;
-    public float firstWait = 4f;
+    public float minWait = 3f;
+    public float maxWait = 7f;
+    public float firstWait = 2f;
 
     [Header("Getting closer")]
     public Vector3 nearestOffset = new Vector3(-0.1f, 0f, -0.3f);   // how far it can creep toward the camera
@@ -48,7 +48,7 @@ public class MenuMonster : MonoBehaviour
         monster.transform.position = farPosition + nearestOffset * (step / (float)Mathf.Max(1, stepsToNearest));
 
         int flashes = Random.Range(3, 7);
-        int showOn = Random.Range(1, flashes);   // the monster is there on one or two of the flashes
+        int showOn = Random.Range(1, flashes);   // the monster is there for two or three flashes in a row
         for (int i = 0; i < flashes; i++)
         {
             flickerLight.intensity = 0f;
@@ -56,7 +56,7 @@ public class MenuMonster : MonoBehaviour
             yield return new WaitForSecondsRealtime(Random.Range(0.04f, 0.12f));
 
             flickerLight.intensity = baseIntensity * Random.Range(0.6f, 1.4f);
-            monster.SetActive(i == showOn || (i == showOn + 1 && Random.value < 0.5f));
+            monster.SetActive(i >= showOn - 1 && i <= showOn + (Random.value < 0.5f ? 1 : 0));
             yield return new WaitForSecondsRealtime(Random.Range(0.05f, 0.18f));
         }
 

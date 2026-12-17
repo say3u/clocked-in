@@ -1451,9 +1451,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::MenuMonster
   monster: {fileID: 5893574292585487504}
   flickerLight: {fileID: 320717297}
-  minWait: 7
-  maxWait: 15
-  firstWait: 4
+  minWait: 3
+  maxWait: 7
+  firstWait: 2
   nearestOffset: {x: -0.1, y: 0, z: -0.3}
   stepsToNearest: 4
   chanceToStepCloser: 0.5

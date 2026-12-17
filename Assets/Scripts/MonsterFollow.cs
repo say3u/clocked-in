@@ -20,7 +20,7 @@ public class MonsterFollow : MonoBehaviour
     [Header("Gets faster with every clue you pick up")]
     [Header("Appears when the power cuts at midnight")]
     public bool waitForMidnight = true;
-    public float appearDelay = 12f;        // seconds after the blackout before it shows up
+    public float appearDelay = 20f;        // seconds after the blackout before it shows up
     public float spawnMinDistance = 14f;   // appears at least this far from you, somewhere you can't see
     public float spawnPreferredDistance = 22f;   // and ideally about this far, out in the building, so you hear it coming
     public static bool HasAppeared { get; private set; }
