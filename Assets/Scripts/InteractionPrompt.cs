@@ -8,6 +8,8 @@ public class InteractionPrompt : MonoBehaviour
 
     static InteractionPrompt instance;
 
+    public static bool Showing => instance != null && instance.label.gameObject.activeSelf;   // the crosshair opens up while this is true
+
     void Awake()
     {
         instance = this;
