@@ -8,36 +8,55 @@
 - Omar Kassim
 
 ## Description
-Our game is a first person horror game. You go around a dark map looking for clues, and there's a monster following you the whole time. The more clues you find, the faster and more aggressive it gets. If it catches you, you lose. Find all the clues and you can escape.
+A first person horror game set in an office after hours. You wake up at your desk just before midnight. When the clock hits 12, the power cuts out, the exits lock, and something starts hunting you through the building.
 
-Right now we're planning on one map, a flashlight, the monster, and some kind of clue system. This could change as we go.
+Search the office with your flashlight for clues: notes, emails, an incident report, an employee ID and more. Together they point you to a hidden lab, the code for its keypad, and the keycard that lets you take the elevator out. The monster wanders the floor, screeches when it spots you, chases you, and searches where it lost you. It gets faster with every clue you find. If it catches you, it's game over. Escape in the elevator to win.
+
+## Controls
+
+| Key | Action |
+|---|---|
+| WASD | Move |
+| Mouse | Look around |
+| Shift | Sprint (uses stamina) |
+| C | Crouch |
+| E | Interact / pick up clues |
+| F | Flashlight on/off |
+| Esc | Pause |
+| Space | Skip the intro cutscene |
 
 ## Roles
 
 **David Nguyen – Player Programmer**
-- Player movement, flashlight, picking up clues, win/lose
-- Camera effects like head bob and shake
+- Player movement, sprint and stamina, crouching, and the first-person businessman body with idle/walk/run animations
+- Flashlight, intro cutscene (waking up at the desk as the lock screen hits midnight), head bob, camera shake when the monster is close
+- Player sounds: footsteps, heavy breathing, a heartbeat that speeds up near the monster
+- Tuning the monster AI (wandering, screeching, chasing, searching, getting faster per clue), its animations, sounds and the jumpscare
+- City skyline outside the office windows, office textures, crosshair, hints, NavMesh bakes
 - *Covers: Camera Movement*
 
 **Brady Santos – Monster Programmer**
-- Monster AI: following the player, speeding up after clues, catching the player
-- Scare moments like phones ringing or lights going out
+- Monster prefab, NavMesh chasing and links between rooms
+- Field of view with walls blocking its sight, wandering when it can't see you, following for a few seconds after losing you
+- Monster hitboxes and audio slots
 - *Covers: Enemies*
 
-**Brandon Tse – Level Designer + Lighting**
-- Builds the office map, places clues and lights
-- Fog, flickering lights, making it dark and creepy
-- *Covers: Lighting (2+ types)*
+**Brandon Tse – Level Designer**
+- Built the office map in Blender (rooms, bathroom, server room, lab, posters and paintings)
+- Wrote and placed the clues in story order, the notes hotbar, the locked manager office and storage master key
+- Lab keypad and animated lab door, animated elevator escape, ceiling lights, first-person hand and flashlight model
+- *Covers: Animation (doors, elevator)*
 
-**Omar Kassim – Art + Animation**
-- Finds or makes the monster and office models
-- Animations: monster walking and attacking, doors opening
-- *Covers: Animation*
+**Omar Kassim – Lighting + Atmosphere**
+- Power outage at midnight with the lights flickering first
+- Pulsing red emergency lights
+- Claw marks, hand prints and blood around the office and lab
+- *Covers: Lighting (2+ types: office lights, emergency lights, flashlight)*
 
-**Isabelle Lee – UI + Sound + Story**
-- Main menu, pause menu, game over screen, clue text
-- All sounds and music
-- Editing the final video
+**Isabelle Lee – UI**
+- Main menu, instructions panel, pause menu
+- In-game HUD: stamina bar, interaction prompt, clock counting to midnight
+- Game over screen with retry and main menu buttons
 - *Covers: Menus*
 
 ## Gameplay Video
@@ -47,9 +66,12 @@ Right now we're planning on one map, a flashlight, the monster, and some kind of
 
 ## Extra
 
+### Credits
+Sounds and other outside assets are listed in [CREDITS.md](CREDITS.md).
+
 ### Opening the project
 
-Open this project in Unity **6000.6.2f1**, open `Assets/Scenes/SampleScene.unity`, and press Play. Blender is not required: the office map used by Unity is `Assets/HorrorGame_Office.fbx`, with its materials and textures in `Assets/OfficeAssetPack`.
+Open this project in Unity **6000.6.2f1**, open `Assets/Scenes/MainMenu.unity`, and press Play (the game itself is `Assets/Scenes/SampleScene.unity`). Blender is not required: the office map used by Unity is `Assets/HorrorGame_Office.fbx`, with its materials and textures in `Assets/OfficeAssetPack`.
 
 ### Editing the office map
 
