@@ -28,41 +28,41 @@ Search the office with your flashlight for clues: notes, emails, an incident rep
 ## Roles
 
 **David Nguyen – Player Programmer**
-- Player movement, sprint and stamina, crouching, and the first-person businessman body with idle/walk/run animations
-- Flashlight, intro cutscene (waking up at the desk as the lock screen hits midnight), head bob, camera shake when the monster is close
-- Player sounds: footsteps, heavy breathing, a heartbeat that speeds up near the monster
-- Tuning the monster AI (wandering, screeching, chasing, searching, getting faster per clue), its animations, sounds and the jumpscare
-- City skyline outside the office windows, office textures, crosshair, hints, NavMesh bakes
+- Player movement, flashlight, picking up clues, win/lose
+- Camera effects like head bob and shake
 - *Covers: Camera Movement*
 
 **Brady Santos – Monster Programmer**
-- Monster prefab, NavMesh chasing and links between rooms
-- Field of view with walls blocking its sight, wandering when it can't see you, following for a few seconds after losing you
-- Monster hitboxes and audio slots
+- Monster AI: following the player, speeding up after clues, catching the player
+- Scare moments like phones ringing or lights going out
 - *Covers: Enemies*
 
-**Brandon Tse – Level Designer**
-- Built the office map in Blender (rooms, bathroom, server room, lab, posters and paintings)
-- Wrote and placed the clues in story order, the notes hotbar, the locked manager office and storage master key
-- Lab keypad and animated lab door, animated elevator escape, ceiling lights, first-person hand and flashlight model
-- *Covers: Animation (doors, elevator)*
+**Brandon Tse – Level Designer + Lighting**
+- Builds the office map, places clues and lights
+- Fog, flickering lights, making it dark and creepy
+- *Covers: Lighting (2+ types)*
 
-**Omar Kassim – Lighting + Atmosphere**
-- Power outage at midnight with the lights flickering first
-- Pulsing red emergency lights
-- Claw marks, hand prints and blood around the office and lab
-- *Covers: Lighting (2+ types: office lights, emergency lights, flashlight)*
+**Omar Kassim – Art + Animation**
+- Finds or makes the monster and office models
+- Animations: monster walking and attacking, doors opening
+- *Covers: Animation*
 
-**Isabelle Lee – UI**
-- Main menu, instructions panel, pause menu
-- In-game HUD: stamina bar, interaction prompt, clock counting to midnight
-- Game over screen with retry and main menu buttons
+**Isabelle Lee – UI + Sound + Story**
+- Main menu, pause menu, game over screen, clue text
+- All sounds and music
+- Editing the final video
 - *Covers: Menus*
 
 ## Gameplay Video
-[link]
+[Watch the gameplay video](https://drive.google.com/file/d/1LFUmxOeA0hoCB-ShCBfSuuDp6XASLZB8/view?usp=sharing)
 
 ## Gameplay Photos
+
+| | |
+|---|---|
+| ![Main menu](Screenshots/01_main_menu.jpg) Main menu | ![Employee handbook](Screenshots/02_handbook.jpg) Instructions (employee handbook) |
+| ![Midnight cutscene](Screenshots/03_midnight_cutscene.jpg) Intro cutscene: the clock hits midnight | ![Security incident clue](Screenshots/04_clue.jpg) Reading a clue |
+| ![Emergency lights](Screenshots/05_emergency_lights.jpg) Blackout with emergency lights and the flashlight | ![Game over](Screenshots/06_game_over.jpg) Game over |
 
 ## Extra
 
